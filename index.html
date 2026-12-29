@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visualising Solid Shapes | PIS Ojhar</title>
+<style>
+:root {
+ --blue:#2563eb; --dark:#14284b; --bg:#f3f7ff;
+ --line:#dce6f5; --muted:#64748b; --white:#fff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--dark);font-family:Arial,Helvetica,sans-serif}
+header{padding:38px max(5%,calc((100% - 1150px)/2));color:white;background:linear-gradient(120deg,#10264b,#2563eb)}
+header h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px}
+header p{max-width:720px;line-height:1.7;color:#dbeafe}
+nav{position:sticky;top:0;z-index:10;background:white;display:flex;gap:20px;flex-wrap:wrap;padding:15px 5%;box-shadow:0 3px 14px #10264b12}
+nav a{color:var(--blue);text-decoration:none;font-weight:bold;font-size:14px}
+main{max-width:1150px;margin:auto;padding:24px 18px}
+section{margin:32px 0;scroll-margin-top:75px}
+h2{font-size:27px;margin:0 0 8px}
+h3{margin-top:0}
+.sub{color:var(--muted);line-height:1.6}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 5px 22px #173c7410}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+button,select,input{font:inherit}
+button,select{padding:11px 14px;border-radius:10px;border:1px solid var(--line)}
+button{background:var(--blue);color:white;border:0;font-weight:bold;cursor:pointer}
+button:hover{background:#174ac0}
+button.secondary{background:#eaf1ff;color:#174ac0}
+.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:15px 0}
+label{font-size:14px;color:var(--muted)}
+input[type=range]{accent-color:var(--blue);vertical-align:middle}
+input[type=color]{width:43px;height:35px;border:0;background:none;vertical-align:middle}
+.info{background:#eff6ff;border-radius:12px;padding:14px;line-height:1.65}
+.shape-card{text-align:center}
+.shape-icon{font-size:45px}
+.stat{font-size:25px;font-weight:bold;color:var(--blue)}
+.stage{height:350px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle,#fff,#eaf2ff);border:1px solid var(--line);border-radius:15px;perspective:850px;touch-action:pan-y}
+.cube{width:150px;height:150px;position:relative;transform-style:preserve-3d;transform:rotateX(-25deg) rotateY(-35deg);transition:transform .12s}
+.face{position:absolute;width:150px;height:150px;border:2px solid #153b79;opacity:.94;display:grid;place-items:center;font-weight:bold;color:#10264b}
+.front{transform:translateZ(75px)}
+.back{transform:rotateY(180deg) translateZ(75px)}
+.right{transform:rotateY(90deg) translateZ(75px)}
+.left{transform:rotateY(-90deg) translateZ(75px)}
+.top{transform:rotateX(90deg) translateZ(75px)}
+.bottom{transform:rotateX(-90deg) translateZ(75px)}
+.net{display:grid;grid-template-columns:repeat(4,65px);grid-template-rows:repeat(3,65px);gap:3px;justify-content:center;padding:20px;min-height:240px}
+.net div{background:#bfdbfe;border:2px solid #2563eb;border-radius:4px;display:grid;place-items:center;font-weight:bold;color:#153b79;transition:.25s}
+.net .empty{visibility:hidden}
+.net.folded div:not(.empty){background:#dbeafe;transform:rotate(0)}
+.net:not(.folded) div:not(.empty){background:#93c5fd}
+.net-label{text-align:center;color:var(--muted);font-size:13px}
+table{border-collapse:collapse;width:100%}
+td,th{padding:12px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#eff6ff}
+.question{padding:14px 0;border-bottom:1px solid var(--line)}
+.option{display:block;margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.option:has(input:checked){background:#eff6ff;border-color:var(--blue)}
+.good{color:#15803d;font-weight:bold}
+.bad{color:#dc2626;font-weight:bold}
+footer{text-align:center;background:#14284b;color:white;padding:30px;margin-top:40px}
+
+/* Oblique and Isometric Sketch Studio */
+.sketch-studio{padding:24px;margin:20px 0;border-radius:20px;background:linear-gradient(135deg,#edf6ff,#f7f0ff);box-shadow:0 8px 25px #253b631c}
+.sketch-studio h2{text-align:center;color:#174b91}
+.sketch-studio>.sub{text-align:center}
+.sketch-toolbar{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0}
+.sketch-toolbar select,.sketch-toolbar input{padding:9px;border:1px solid #b8c9e2;border-radius:10px;background:white}
+.sketch-toolbar input[type=color]{width:48px;height:40px;padding:3px}
+.sketch-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.sketch-card{background:white;border:1px solid #dce6f5;border-radius:16px;padding:15px;text-align:center;min-width:0;box-shadow:0 5px 16px #29466c18}
+.sketch-card h3{color:#235da5}
+.sketch-card canvas{display:block;width:100%;max-width:420px;height:auto;margin:auto;border-radius:12px;background:linear-gradient(145deg,#f8fbff,#edf3ff)}
+.sketch-card p{color:#65748a;font-size:13px}
+@media(max-width:700px){.sketch-cards{grid-template-columns:1fr}}
+@media(max-width:600px){nav{gap:13px}.stage{height:290px}.cube{transform:scale(.8) rotateX(-25deg) rotateY(-35deg)}}
+</style>
+</head>
+<body>
+
+<header>
+ <div style="max-width:1150px;margin:auto">
+  <p style="letter-spacing:2px;font-weight:bold">MATHEMATICS • INTERACTIVE LEARNING LAB</p>
+  <h1>Visualising Solid Shapes</h1>
+  <p>Discover 3D shapes, fold nets, rotate solids, explore different views and learn geometry by experimenting.</p>
+  <strong>Classroom learning made interactive</strong>
+ </div>
+</header>
+
+<nav>
+ <a href="#learn">Explore</a>
+ <a href="#simulator">3D Simulator</a>
+ <a href="#nets">Nets</a>
+ <a href="#sketch">Sketches</a>
+ <a href="#views">Views</a>
+ <a href="#euler">Euler's Rule</a>
+ <a href="#quiz">Quiz</a>
+</nav>
+
+<main>
+<section id="learn">
+ <h2>01 · Explore solid shapes</h2>
+ <p class="sub">A solid is a three-dimensional object. It has length, breadth and height.</p>
+ <div class="grid">
+  <div class="card shape-card"><div class="shape-icon">🧊</div><h3>Cube</h3><p>6 faces · 12 edges · 8 vertices</p></div>
+  <div class="card shape-card"><div class="shape-icon">📦</div><h3>Cuboid</h3><p>6 faces · 12 edges · 8 vertices</p></div>
+  <div class="card shape-card"><div class="shape-icon">🔺</div><h3>Square pyramid</h3><p>5 faces · 8 edges · 5 vertices</p></div>
+  <div class="card shape-card"><div class="shape-icon">🥫</div><h3>Cylinder</h3><p>2 flat circular faces · 1 curved surface</p></div>
+  <div class="card shape-card"><div class="shape-icon">🍦</div><h3>Cone</h3><p>1 circular base · 1 curved surface</p></div>
+  <div class="card shape-card"><div class="shape-icon">⚽</div><h3>Sphere</h3><p>1 curved surface · no edges or vertices</p></div>
+ </div>
+</section>
+
+<section id="simulator">
+ <h2>02 · Interactive 3D simulator</h2>
+ <p class="sub">Drag the model to rotate it. Change the colour and size.</p>
+ <div class="card">
+  <div class="controls">
+   <label>Choose solid
+    <select id="solid">
+     <option value="cube">Cube</option>
+     <option value="cuboid">Cuboid</option>
+    </select>
+   </label>
+   <label>Colour <input type="color" id="modelColor" value="#60a5fa"></label>
+   <button class="secondary" onclick="resetModel()">Reset view</button>
+  </div>
+  <div class="stage" id="stage">
+   <div class="cube" id="cube">
+    <div class="face front">Front</div><div class="face back">Back</div>
+    <div class="face right">Right</div><div class="face left">Left</div>
+    <div class="face top">Top</div><div class="face bottom">Bottom</div>
+   </div>
+  </div>
+  <p class="info">Try dragging in different directions. Notice how the front, top and side faces become visible.</p>
+ </div>
+</section>
+
+<section id="nets">
+ <h2>03 · Fold a flat net</h2>
+ <p class="sub">A net is a flat arrangement of shapes that can be folded to form a 3D solid.</p>
+ <div class="card">
+  <div class="controls">
+   <label>Choose a net
+    <select id="netType">
+     <option value="cross">Cross-shaped cube net</option>
+     <option value="line">Straight strip (invalid)</option>
+     <option value="rectangle">2 by 3 rectangle (invalid)</option>
+    </select>
+   </label>
+   <button onclick="showNet()">Show net</button>
+  </div>
+  <div class="net" id="netDisplay"></div>
+  <div class="controls">
+   <label>Fold preview <input id="fold" type="range" min="0" max="100" value="0"></label>
+   <strong id="foldText">Flat net · 0%</strong>
+  </div>
+  <p id="netExplanation" class="info">Choose a net and move the slider to explore the folding idea.</p>
+ </div>
+</section>
+
+<section id="sketch" class="sketch-studio">
+ <h2>04 · ✨ Oblique & Isometric Sketch Studio</h2>
+ <p class="sub">Choose a solid shape and see its matching oblique and isometric sketches. Change the colour to customise your drawings.</p>
+ <div class="sketch-toolbar">
+  <label for="sketchShape">Choose shape:</label>
+  <select id="sketchShape">
+   <option value="cube">Cube</option><option value="cuboid">Cuboid</option>
+   <option value="cylinder">Cylinder</option><option value="cone">Cone</option>
+   <option value="sphere">Sphere</option><option value="squarePyramid">Square Pyramid</option>
+   <option value="triangularPrism">Triangular Prism</option>
+  </select>
+  <label for="sketchColour">Colour:</label>
+  <input type="color" id="sketchColour" value="#2585ed" aria-label="Choose sketch colour">
+ </div>
+ <div class="sketch-cards">
+  <div class="sketch-card">
+   <h3>📐 Oblique Sketch</h3>
+   <canvas id="obliqueCanvas" width="420" height="300" aria-label="Oblique sketch"></canvas>
+   <p>Front face is shown in its true shape.</p>
+  </div>
+  <div class="sketch-card">
+   <h3>📦 Isometric Sketch</h3>
+   <canvas id="isometricCanvas" width="420" height="300" aria-label="Isometric sketch"></canvas>
+   <p>Three dimensions are shown together.</p>
+  </div>
+ </div>
+</section>
+
+<section id="views">
+ <h2>05 · Views of a solid</h2>
+ <div class="card">
+  <table>
+   <tr><th>View</th><th>What it shows</th></tr>
+   <tr><td>Front view</td><td>Appearance when seen from the front.</td></tr>
+   <tr><td>Top view</td><td>Appearance when seen from above.</td></tr>
+   <tr><td>Side view</td><td>Appearance when seen from the side.</td></tr>
+  </table>
+  <p class="info">A cube looks like a square from the front, top and side.</p>
+ </div>
+</section>
+
+<section id="euler">
+ <h2>06 · Faces, edges and vertices</h2>
+ <div class="card">
+  <p><b>Faces:</b> Flat surfaces of a solid.</p>
+  <p><b>Edges:</b> Lines where two faces meet.</p>
+  <p><b>Vertices:</b> Corner points where edges meet.</p>
+  <h3>Euler's rule</h3>
+  <div class="info" style="font-size:22px;text-align:center;font-weight:bold">
+   Faces + Vertices − Edges = 2
+  </div>
+  <p>For a cube: 6 + 8 − 12 = 2 ✓</p>
+  <div class="controls">
+   <label>Faces <input type="number" id="f" value="6" min="0" max="50" style="width:65px"></label>
+   <label>Vertices <input type="number" id="v" value="8" min="0" max="50" style="width:65px"></label>
+   <label>Edges <input type="number" id="e" value="12" min="0" max="50" style="width:65px"></label>
+   <button onclick="checkEuler()">Check</button>
+  </div>
+  <p id="eulerResult" class="info">Enter the values and check Euler's rule.</p>
+ </div>
+</section>
+
+<section id="quiz">
+ <h2>07 · Knowledge challenge</h2>
+ <p class="sub">Answer all four questions and check your score.</p>
+ <div class="card">
+  <div id="questions"></div>
+  <button onclick="checkQuiz()">Check my answers</button>
+  <p id="quizResult" class="info">Your result will appear here.</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <h3>Visualising Solid Shapes · 3D Lab</h3>
+ <p>Made by Soham Patil | PIS Ojhar</p>
+ <p>Learn · Explore · Visualise · Create</p>
+</footer>
+
+<script>
+// Interactive 3D cube
+const cube=document.getElementById("cube");
+const stage=document.getElementById("stage");
+let rx=-25,ry=-35,dragging=false,px=0,py=0;
+function applyRotation(){
+ cube.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
+}
+stage.addEventListener("pointerdown",e=>{
+ dragging=true;px=e.clientX;py=e.clientY;
+ stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener("pointerup",()=>dragging=false);
+stage.addEventListener("pointercancel",()=>dragging=false);
+stage.addEventListener("pointermove",e=>{
+ if(!dragging)return;
+ ry+=(e.clientX-px)*.7;rx-=(e.clientY-py)*.7;
+ px=e.clientX;py=e.clientY;applyRotation();
+});
+function resetModel(){rx=-25;ry=-35;applyRotation()}
+document.getElementById("modelColor").addEventListener("input",e=>{
+ document.querySelectorAll(".face").forEach((face,i)=>{
+  const factors=[1,.75,.85,.65,1.15,.55];
+  face.style.background=e.target.value;
+  face.style.filter=`brightness(${factors[i]})`;
+ });
+});
+document.getElementById("solid").addEventListener("change",e=>{
+ const size=e.target.value==="cube"?150:150;
+ cube.style.width=size+"px";cube.style.height=size+"px";
+ document.querySelectorAll(".face").forEach(face=>{
+  face.style.width=size+"px";face.style.height=size+"px";
+ });
+ const half=size/2;
+ document.querySelector(".front").style.transform=`translateZ(${half}px)`;
+ document.querySelector(".back").style.transform=`rotateY(180deg) translateZ(${half}px)`;
+ document.querySelector(".right").style.transform=`rotateY(90deg) translateZ(${half}px)`;
+ document.querySelector(".left").style.transform=`rotateY(-90deg) translateZ(${half}px)`;
+ document.querySelector(".top").style.transform=`rotateX(90deg) translateZ(${half}px)`;
+ document.querySelector(".bottom").style.transform=`rotateX(-90deg) translateZ(${half}px)`;
+});
+document.getElementById("modelColor").dispatchEvent(new Event("input"));
+
+// Net patterns and folding preview
+const patterns={
+ cross:[-1,0,1,2,4,5],
+ line:[0,1,2,3,4,5],
+ rectangle:[0,1,2,4,5,6]
+};
+function showNet(){
+ const type=document.getElementById("netType").value;
+ const net=document.getElementById("netDisplay");
+ net.innerHTML="";
+ for(let i=0;i<12;i++){
+  const cell=document.createElement("div");
+  const positions=patterns[type];
+  if(positions.includes(i)){cell.textContent="Face";}
+  else{cell.className="empty"}
+  net.appendChild(cell);
+ }
+ document.getElementById("fold").value=0;
+ updateFold();
+}
+function updateFold(){
+ const amount=Number(document.getElementById("fold").value);
+ const type=document.getElementById("netType").value;
+ document.getElementById("foldText").textContent=
+  amount===0?"Flat net · 0%":amount===100?"Fold preview · 100%":`Fold preview · ${amount}%`;
+ const valid=type==="cross";
+ document.getElementById("netExplanation").textContent=
+  amount===100
+  ?(valid?"This cross-shaped arrangement is a common valid cube net. A real fold brings its six faces together.":"This arrangement is not a valid cube net: faces would overlap or fail to close.")
+  :"Move the slider to imagine the flat pattern folding into a solid. The preview is a learning aid, not a physical hinge-by-hinge animation.";
+}
+document.getElementById("fold").addEventListener("input",updateFold);
+document.getElementById("netType").addEventListener("change",showNet);
+showNet();
+
+// Euler's rule calculator
+function checkEuler(){
+ const f=Number(document.getElementById("f").value);
+ const v=Number(document.getElementById("v").value);
+ const e=Number(document.getElementById("e").value);
+ const result=f+v-e;
+ document.getElementById("eulerResult").textContent=
+ `Faces + Vertices − Edges = ${f} + ${v} − ${e} = ${result}. `+
+ (result===2?"Correct! Euler's rule is satisfied.":"This does not equal 2. Check your counts.");
+}
+
+// Quiz
+const quiz=[
+ {q:"How many faces does a cube have?",a:["4","6","8"],correct:1},
+ {q:"How many edges does a cube have?",a:["8","10","12"],correct:2},
+ {q:"Which solid has two circular flat faces?",a:["Cone","Cylinder","Sphere"],correct:1},
+ {q:"What does Euler's rule say?",a:["F + V − E = 2","F + E = V","F − V = E"],correct:0}
+];
+const qArea=document.getElementById("questions");
+quiz.forEach((q,i)=>{
+ const div=document.createElement("div");div.className="question";
+ const heading=document.createElement("h3");heading.textContent=`${i+1}. ${q.q}`;
+ div.appendChild(heading);
+ q.a.forEach((answer,j)=>{
+  const label=document.createElement("label");label.className="option";
+  const input=document.createElement("input");
+  input.type="radio";input.name="q"+i;input.value=j;
+  label.append(input,document.createTextNode(" "+answer));
+  div.appendChild(label);
+ });
+ qArea.appendChild(div);
+});
+function checkQuiz(){
+ let score=0,unanswered=0;
+ quiz.forEach((q,i)=>{
+  const selected=document.querySelector(`input[name="q${i}"]:checked`);
+  if(!selected)unanswered++;
+  else if(Number(selected.value)===q.correct)score++;
+ });
+ const output=document.getElementById("quizResult");
+ if(unanswered){
+  output.textContent=`Please answer all questions. ${unanswered} still unanswered.`;
+ }else{
+  output.textContent=`Your score: ${score} out of ${quiz.length}. `+
+   (score===4?"Excellent work!":score>=2?"Good effort! Keep practising.":"Keep learning and try again!");
+ }
+}
+
+// Oblique and isometric sketch studio
+(function initSketchStudio(){
+ const shapeSelect=document.getElementById('sketchShape');
+ const colourSelect=document.getElementById('sketchColour');
+ if(!shapeSelect||!colourSelect)return;
+
+ function shade(hex,amount){
+  const n=parseInt(hex.slice(1),16);
+  const r=Math.max(0,Math.min(255,(n>>16)+amount));
+  const g=Math.max(0,Math.min(255,((n>>8)&255)+amount));
+  const b=Math.max(0,Math.min(255,(n&255)+amount));
+  return '#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
+ }
+ function poly(ctx,pts,fill,stroke='#173d69'){
+  ctx.beginPath();
+  pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
+  ctx.closePath();ctx.fillStyle=fill;ctx.fill();
+  ctx.strokeStyle=stroke;ctx.lineWidth=2.5;ctx.stroke();
+ }
+ function oval(ctx,x,y,rx,ry,fill,stroke='#173d69'){
+  ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);
+  ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;
+  ctx.lineWidth=2.5;ctx.stroke();
+ }
+ function draw(canvasId,mode,shape,colour){
+  const canvas=document.getElementById(canvasId),ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);ctx.lineJoin='round';
+  const cx=210,cy=145,front=colour,mid=shade(colour,-35),dark=shade(colour,-70),pale=shade(colour,35);
+  const line='#173d69';
+
+  if(shape==='cube'||shape==='cuboid'){
+   const w=shape==='cube'?112:150,ht=shape==='cube'?112:105,dep=shape==='cube'?52:48;
+   if(mode==='oblique'){
+    const x=cx-w/2,y=cy-ht/2,dx=dep,dy=-dep*.55;
+    poly(ctx,[[x,y],[x+w,y],[x+w,y+ht],[x,y+ht]],front,line);
+    poly(ctx,[[x+w,y],[x+w+dx,y+dy],[x+w+dx,y+ht+dy],[x+w,y+ht]],mid,line);
+    poly(ctx,[[x,y],[x+dx,y+dy],[x+w+dx,y+dy],[x+w,y]],pale,line);
+   }else{
+    const top=[[cx,cy-ht/2-25],[cx+w/2,cy-ht/2+dep/2-25],[cx,cy-ht/2+dep-25],[cx-w/2,cy-ht/2+dep/2-25]];
+    const left=[[cx-w/2,cy-ht/2+dep/2-25],[cx,cy-ht/2+dep-25],[cx,cy+ht/2+dep-25],[cx-w/2,cy+ht/2+dep/2-25]];
+    const right=[[cx+w/2,cy-ht/2+dep/2-25],[cx,cy-ht/2+dep-25],[cx,cy+ht/2+dep-25],[cx+w/2,cy+ht/2+dep/2-25]];
+    poly(ctx,left,mid,line);poly(ctx,right,dark,line);poly(ctx,top,pale,line);
+   }
+  }else if(shape==='cylinder'){
+   const rx=68,ry=23,top=cy-75,bottom=cy+75;
+   if(mode==='oblique'){
+    ctx.fillStyle=mid;ctx.fillRect(cx-rx,top,rx*2,bottom-top);
+    ctx.strokeStyle=line;ctx.lineWidth=2.5;ctx.strokeRect(cx-rx,top,rx*2,bottom-top);
+    oval(ctx,cx,top,rx,ry,pale,line);
+    ctx.beginPath();ctx.ellipse(cx,bottom,rx,ry,0,0,Math.PI);
+    ctx.strokeStyle=line;ctx.lineWidth=2.5;ctx.stroke();
+   }else{
+    poly(ctx,[[cx-rx,cy-48],[cx,cy-18],[cx,cy+100],[cx-rx,cy+70]],mid,line);
+    poly(ctx,[[cx+rx,cy-48],[cx,cy-18],[cx,cy+100],[cx+rx,cy+70]],dark,line);
+    oval(ctx,cx,cy-48,rx,ry,pale,line);
+    ctx.beginPath();ctx.ellipse(cx,cy+70,rx,ry,0,0,Math.PI);
+    ctx.strokeStyle=line;ctx.lineWidth=2.5;ctx.stroke();
+   }
+  }else if(shape==='cone'){
+   if(mode==='oblique'){
+    poly(ctx,[[cx,cy-105],[cx-78,cy+65],[cx+78,cy+65]],mid,line);
+    oval(ctx,cx,cy+65,78,23,front,line);
+    ctx.beginPath();ctx.moveTo(cx,cy-105);ctx.lineTo(cx-78,cy+65);
+    ctx.moveTo(cx,cy-105);ctx.lineTo(cx+78,cy+65);
+    ctx.strokeStyle=line;ctx.lineWidth=2.5;ctx.stroke();
+   }else{
+    poly(ctx,[[cx,cy-105],[cx-72,cy+55],[cx,cy+82]],mid,line);
+    poly(ctx,[[cx,cy-105],[cx,cy+82],[cx+72,cy+55]],dark,line);
+    oval(ctx,cx,cy+55,72,23,front,line);
+   }
+  }else if(shape==='sphere'){
+   const grad=ctx.createRadialGradient(cx-25,cy-35,5,cx,cy,90);
+   grad.addColorStop(0,'#ffffff');grad.addColorStop(.32,pale);grad.addColorStop(1,dark);
+   ctx.beginPath();ctx.arc(cx,cy,82,0,Math.PI*2);
+   ctx.fillStyle=grad;ctx.fill();ctx.strokeStyle=line;ctx.lineWidth=2.5;ctx.stroke();
+   ctx.beginPath();ctx.ellipse(cx,cy,82,28,0,0,Math.PI*2);
+   ctx.strokeStyle='#ffffff';ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([]);
+  }else if(shape==='squarePyramid'){
+   const apex=[cx,cy-105],left=[cx-88,cy+58],right=[cx+88,cy+58],back=[cx,cy+12];
+   poly(ctx,[apex,left,back],front,line);
+   poly(ctx,[apex,back,right],mid,line);
+   poly(ctx,[left,back,right],dark,line);
+   ctx.beginPath();ctx.moveTo(apex[0],apex[1]);ctx.lineTo(right[0],right[1]);
+   ctx.strokeStyle=line;ctx.stroke();
+  }else if(shape==='triangularPrism'){
+   const f=[[cx-78,cy+58],[cx,cy-82],[cx+78,cy+58]],b=f.map(([x,y])=>[x+55,y-35]);
+   poly(ctx,[f[0],f[1],b[1],b[0]],front,line);
+   poly(ctx,[f[1],f[2],b[2],b[1]],mid,line);
+   poly(ctx,[f[0],f[2],b[2],b[0]],dark,line);
+   poly(ctx,b,pale,line);poly(ctx,f,front,line);
+  }
+  const label=shape==='squarePyramid'?'Square Pyramid':shape==='triangularPrism'?'Triangular Prism':shape.charAt(0).toUpperCase()+shape.slice(1);
+  ctx.fillStyle='#174b91';ctx.font='bold 15px Arial';ctx.textAlign='center';ctx.fillText(label,cx,282);
+ }
+ function update(){
+  const shape=shapeSelect.value,colour=colourSelect.value;
+  draw('obliqueCanvas','oblique',shape,colour);
+  draw('isometricCanvas','isometric',shape,colour);
+ }
+ shapeSelect.addEventListener('change',update);
+ colourSelect.addEventListener('input',update);
+ update();
+})();
+</script>
+</body>
+</html>
+
