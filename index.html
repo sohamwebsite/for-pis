@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -29,6 +28,7 @@ button,select{padding:11px 14px;border-radius:10px;border:1px solid var(--line)}
 button{background:var(--blue);color:white;border:0;font-weight:bold;cursor:pointer}
 button:hover{background:#174ac0}
 button.secondary{background:#eaf1ff;color:#174ac0}
+button.secondary.active{background:var(--blue);color:white}
 .controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:15px 0}
 label{font-size:14px;color:var(--muted)}
 input[type=range]{accent-color:var(--blue);vertical-align:middle}
@@ -36,30 +36,17 @@ input[type=color]{width:43px;height:35px;border:0;background:none;vertical-align
 .info{background:#eff6ff;border-radius:12px;padding:14px;line-height:1.65}
 .shape-card{text-align:center}
 .shape-icon{font-size:45px}
-.stat{font-size:25px;font-weight:bold;color:var(--blue)}
-.stage{height:350px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle,#fff,#eaf2ff);border:1px solid var(--line);border-radius:15px;perspective:850px;touch-action:pan-y}
-.cube{width:150px;height:150px;position:relative;transform-style:preserve-3d;transform:rotateX(-25deg) rotateY(-35deg);transition:transform .12s}
-.face{position:absolute;width:150px;height:150px;border:2px solid #153b79;opacity:.94;display:grid;place-items:center;font-weight:bold;color:#10264b}
-.front{transform:translateZ(75px)}
-.back{transform:rotateY(180deg) translateZ(75px)}
-.right{transform:rotateY(90deg) translateZ(75px)}
-.left{transform:rotateY(-90deg) translateZ(75px)}
-.top{transform:rotateX(90deg) translateZ(75px)}
-.bottom{transform:rotateX(-90deg) translateZ(75px)}
-.net{display:grid;grid-template-columns:repeat(4,65px);grid-template-rows:repeat(3,65px);gap:3px;justify-content:center;padding:20px;min-height:240px}
-.net div{background:#bfdbfe;border:2px solid #2563eb;border-radius:4px;display:grid;place-items:center;font-weight:bold;color:#153b79;transition:.25s}
-.net .empty{visibility:hidden}
-.net.folded div:not(.empty){background:#dbeafe;transform:rotate(0)}
-.net:not(.folded) div:not(.empty){background:#93c5fd}
-.net-label{text-align:center;color:var(--muted);font-size:13px}
+.stage{height:380px;display:block;overflow:hidden;background:radial-gradient(circle,#fff,#eaf2ff);border:1px solid var(--line);border-radius:15px;position:relative;touch-action:none}
+.stage canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.stage canvas:active{cursor:grabbing}
+.euler-badge{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:12px 16px;margin-top:14px;font-size:15px;font-weight:bold;color:#1e3a8a}
+.euler-badge span.pill{background:white;border:1px solid #bfdbfe;border-radius:8px;padding:5px 11px}
 table{border-collapse:collapse;width:100%}
 td,th{padding:12px;border-bottom:1px solid var(--line);text-align:left}
 th{background:#eff6ff}
 .question{padding:14px 0;border-bottom:1px solid var(--line)}
 .option{display:block;margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
 .option:has(input:checked){background:#eff6ff;border-color:var(--blue)}
-.good{color:#15803d;font-weight:bold}
-.bad{color:#dc2626;font-weight:bold}
 footer{text-align:center;background:#14284b;color:white;padding:30px;margin-top:40px}
 
 /* Oblique and Isometric Sketch Studio */
@@ -75,7 +62,7 @@ footer{text-align:center;background:#14284b;color:white;padding:30px;margin-top:
 .sketch-card canvas{display:block;width:100%;max-width:420px;height:auto;margin:auto;border-radius:12px;background:linear-gradient(145deg,#f8fbff,#edf3ff)}
 .sketch-card p{color:#65748a;font-size:13px}
 @media(max-width:700px){.sketch-cards{grid-template-columns:1fr}}
-@media(max-width:600px){nav{gap:13px}.stage{height:290px}.cube{transform:scale(.8) rotateX(-25deg) rotateY(-35deg)}}
+@media(max-width:600px){nav{gap:13px}.stage{height:320px}}
 </style>
 </head>
 <body>
@@ -92,7 +79,7 @@ footer{text-align:center;background:#14284b;color:white;padding:30px;margin-top:
 <nav>
  <a href="#learn">Explore</a>
  <a href="#simulator">3D Simulator</a>
- <a href="#nets">Nets</a>
+ <a href="#nets">3D Nets</a>
  <a href="#sketch">Sketches</a>
  <a href="#views">Views</a>
  <a href="#euler">Euler's Rule</a>
@@ -122,42 +109,59 @@ footer{text-align:center;background:#14284b;color:white;padding:30px;margin-top:
     <select id="solid">
      <option value="cube">Cube</option>
      <option value="cuboid">Cuboid</option>
+     <option value="squarePyramid">Square Pyramid</option>
+     <option value="cylinder">Cylinder</option>
+     <option value="cone">Cone</option>
+     <option value="sphere">Sphere</option>
+     <option value="triangularPrism">Triangular Prism</option>
     </select>
    </label>
    <label>Colour <input type="color" id="modelColor" value="#60a5fa"></label>
+   <label>Size <input type="range" id="modelSize" min="50" max="125" value="95"></label>
    <button class="secondary" onclick="resetModel()">Reset view</button>
   </div>
   <div class="stage" id="stage">
-   <div class="cube" id="cube">
-    <div class="face front">Front</div><div class="face back">Back</div>
-    <div class="face right">Right</div><div class="face left">Left</div>
-    <div class="face top">Top</div><div class="face bottom">Bottom</div>
-   </div>
+   <canvas id="solidCanvas" aria-label="Interactive rotatable 3D solid"></canvas>
   </div>
   <p class="info">Try dragging in different directions. Notice how the front, top and side faces become visible.</p>
  </div>
 </section>
 
 <section id="nets">
- <h2>03 · Fold a flat net</h2>
- <p class="sub">A net is a flat arrangement of shapes that can be folded to form a 3D solid.</p>
+ <h2>03 · 3D Shapes &amp; Folding Nets Simulator</h2>
+ <p class="sub">Drag to rotate the 3D view while you fold or unfold each net around its real hinged edges.</p>
  <div class="card">
   <div class="controls">
-   <label>Choose a net
-    <select id="netType">
-     <option value="cross">Cross-shaped cube net</option>
-     <option value="line">Straight strip (invalid)</option>
-     <option value="rectangle">2 by 3 rectangle (invalid)</option>
+   <label>Choose solid
+    <select id="netSolid">
+     <option value="cube">Cube</option>
+     <option value="cuboid">Cuboid</option>
+     <option value="squarePyramid">Square Pyramid</option>
+     <option value="triangularPrism">Triangular Prism</option>
     </select>
    </label>
-   <button onclick="showNet()">Show net</button>
+   <button id="netPlayBtn" onclick="toggleNetPlay()">▶ Play Fold</button>
+   <button class="secondary" onclick="setNetFold(0)">Unfold (0%)</button>
+   <button class="secondary" onclick="setNetFold(100)">Fold (100%)</button>
+   <button class="secondary active" id="netColorModeBtn" onclick="toggleNetColorMode()">Colorful faces</button>
+   <button class="secondary" id="netAlphaBtn" onclick="toggleNetAlpha()">See-through</button>
+   <button class="secondary" onclick="resetNetView()">Reset view</button>
   </div>
-  <div class="net" id="netDisplay"></div>
   <div class="controls">
-   <label>Fold preview <input id="fold" type="range" min="0" max="100" value="0"></label>
-   <strong id="foldText">Flat net · 0%</strong>
+   <label style="flex:1;min-width:220px">Fold amount:
+    <input id="foldSlider" type="range" min="0" max="100" value="35" style="width:65%;max-width:340px">
+   </label>
+   <strong id="foldPercent" style="color:var(--blue);font-size:16px">35%</strong>
   </div>
-  <p id="netExplanation" class="info">Choose a net and move the slider to explore the folding idea.</p>
+  <div class="stage" id="netStage">
+   <canvas id="netCanvas" aria-label="Interactive 3D net folding simulator"></canvas>
+  </div>
+  <div class="euler-badge" id="netEuler">
+   <span class="pill">Faces: 6</span>
+   <span class="pill">Vertices: 8</span>
+   <span class="pill">Edges: 12</span>
+   <span>6 + 8 − 12 = 2 ✓</span>
+  </div>
  </div>
 </section>
 
@@ -241,82 +245,354 @@ footer{text-align:center;background:#14284b;color:white;padding:30px;margin-top:
 </footer>
 
 <script>
-// Interactive 3D cube
-const cube=document.getElementById("cube");
-const stage=document.getElementById("stage");
-let rx=-25,ry=-35,dragging=false,px=0,py=0;
-function applyRotation(){
- cube.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
+// Shared HiDPI canvas sizing helper
+function syncCanvasSize(canvas, container){
+ const dpr = window.devicePixelRatio || 1;
+ const w = Math.max(100, container.clientWidth);
+ const h = Math.max(100, container.clientHeight);
+ if(canvas.width !== Math.round(w*dpr) || canvas.height !== Math.round(h*dpr)){
+  canvas.width = Math.round(w*dpr);
+  canvas.height = Math.round(h*dpr);
+ }
+ return {w, h, dpr};
 }
-stage.addEventListener("pointerdown",e=>{
- dragging=true;px=e.clientX;py=e.clientY;
- stage.setPointerCapture(e.pointerId);
-});
+
+// ======================================================
+// SECTION 02: Interactive 3D renderer (Auto-fit HiDPI)
+// ======================================================
+const solidCanvas=document.getElementById("solidCanvas");
+const ctx3=solidCanvas.getContext("2d");
+const stage=document.getElementById("stage");
+let rx=-.42,ry=-.65,dragging=false,px=0,py=0;
+const modelColor=document.getElementById("modelColor");
+const solidSelect=document.getElementById("solid");
+const sizeControl=document.getElementById("modelSize");
+
+function resetModel(){rx=-.42;ry=-.65;sizeControl.value=95;drawSolid();}
+function shadeColor(hex,factor){
+ const n=parseInt(hex.slice(1),16),r=Math.min(255,Math.round(((n>>16)&255)*factor)),g=Math.min(255,Math.round(((n>>8)&255)*factor)),b=Math.min(255,Math.round((n&255)*factor));
+ return `rgb(${r},${g},${b})`;
+}
+function rotate3(p){
+ let [x,y,z]=p, a=rx,b=ry;
+ let y1=y*Math.cos(a)-z*Math.sin(a),z1=y*Math.sin(a)+z*Math.cos(a);
+ let x2=x*Math.cos(b)+z1*Math.sin(b),z2=-x*Math.sin(b)+z1*Math.cos(b);
+ return [x2,y1,z2];
+}
+function drawSolid(){
+ const {w:W, h:H, dpr} = syncCanvasSize(solidCanvas, stage);
+ ctx3.setTransform(dpr,0,0,dpr,0,0);
+ ctx3.clearRect(0,0,W,H);
+
+ const type=solidSelect.value;
+ const userFactor=Number(sizeControl.value)/100;
+ const faces=[];
+ const add=(pts,shade)=>faces.push({pts,shade});
+ const ring=(z,r,n=40)=>Array.from({length:n},(_,i)=>[r*Math.cos(i*2*Math.PI/n),r*Math.sin(i*2*Math.PI/n),z]);
+
+ if(type==="sphere"){
+  const radius = Math.min(W,H) * 0.31 * userFactor;
+  const c=ctx3.createRadialGradient(W/2 - radius*0.3, H/2 - radius*0.35, radius*0.08, W/2, H/2, radius*1.05);
+  c.addColorStop(0,"#ffffff");
+  c.addColorStop(.25,shadeColor(modelColor.value,1.2));
+  c.addColorStop(1,shadeColor(modelColor.value,.42));
+  ctx3.save();ctx3.translate(W/2,H/2);ctx3.rotate(ry*.18);
+  ctx3.beginPath();ctx3.arc(0,0,radius,0,Math.PI*2);ctx3.fillStyle=c;ctx3.fill();
+  ctx3.strokeStyle="#173d69";ctx3.lineWidth=2.5;ctx3.stroke();
+  ctx3.beginPath();ctx3.ellipse(0,0,radius,radius*.32,0,0,Math.PI*2);
+  ctx3.strokeStyle="#ffffffaa";ctx3.setLineDash([7,5]);ctx3.stroke();ctx3.setLineDash([]);
+  ctx3.restore();
+  return;
+ }
+
+ if(type==="cube"||type==="cuboid"){
+  let x=type==="cube"?1:1.35,y=1,z=type==="cube"?1:.75;
+  const v=[[-x,-y,-z],[x,-y,-z],[x,y,-z],[-x,y,-z],[-x,-y,z],[x,-y,z],[x,y,z],[-x,y,z]];
+  [[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]].forEach((f,i)=>add(f.map(j=>v[j]),[.72,.95,.8,.62,.55,1][i]));
+ }else if(type==="squarePyramid"){
+  const v=[[-1,-.75,-1],[1,-.75,-1],[1,-.75,1],[-1,-.75,1],[0,1.15,0]];
+  [[0,1,4],[1,2,4],[2,3,4],[3,0,4],[0,3,2,1]].forEach((f,i)=>add(f.map(j=>v[j]),[.95,.7,.55,.8,.45][i]));
+ }else if(type==="triangularPrism"){
+  const v=[[-1,-.75,-.7],[1,-.75,-.7],[0,.95,-.7],[-1,-.75,.7],[1,-.75,.7],[0,.95,.7]];
+  [[0,1,2],[3,5,4],[0,3,4,1],[1,4,5,2],[2,5,3,0]].forEach((f,i)=>add(f.map(j=>v[j]),[1,.7,.8,.58,.48][i]));
+ }else{
+  const n=40,top=ring(.85,1,n),bottom=ring(-.85,1,n);
+  if(type==="cylinder"){
+   for(let i=0;i<n;i++)add([bottom[i],bottom[(i+1)%n],top[(i+1)%n],top[i]],.55+.4*(i/n));
+   add(top,1.08);add(bottom,.48);
+  }else if(type==="cone"){
+   const apex=[0,1.15,0];
+   for(let i=0;i<n;i++)add([bottom[i],bottom[(i+1)%n],apex],.5+.48*(i/n));
+   add(bottom,.48);
+  }
+ }
+
+ // Compute max 3D radius so the shape ALWAYS fits inside the canvas
+ let maxR = 0.001;
+ faces.forEach(f=>f.pts.forEach(p=>{
+  const r = Math.hypot(p[0], p[1], p[2]);
+  if(r > maxR) maxR = r;
+ }));
+ const scale = (Math.min(W,H) * 0.37 / maxR) * userFactor;
+
+ const projected=faces.map(f=>{
+  const pts=f.pts.map(p=>rotate3(p));
+  const z=pts.reduce((a,p)=>a+p[2],0)/pts.length;
+  return {pts,z,shade:f.shade};
+ }).sort((a,b)=>a.z-b.z);
+
+ projected.forEach(f=>{
+  ctx3.beginPath();
+  f.pts.forEach((p,i)=>{const x=W/2+p[0]*scale,y=H/2-p[1]*scale;i?ctx3.lineTo(x,y):ctx3.moveTo(x,y)});
+  ctx3.closePath();
+  ctx3.fillStyle=shadeColor(modelColor.value,f.shade);
+  ctx3.fill();
+  ctx3.strokeStyle="#173d69";
+  ctx3.lineWidth=2;
+  ctx3.stroke();
+ });
+}
+stage.addEventListener("pointerdown",e=>{dragging=true;px=e.clientX;py=e.clientY;stage.setPointerCapture(e.pointerId)});
 stage.addEventListener("pointerup",()=>dragging=false);
 stage.addEventListener("pointercancel",()=>dragging=false);
-stage.addEventListener("pointermove",e=>{
- if(!dragging)return;
- ry+=(e.clientX-px)*.7;rx-=(e.clientY-py)*.7;
- px=e.clientX;py=e.clientY;applyRotation();
-});
-function resetModel(){rx=-25;ry=-35;applyRotation()}
-document.getElementById("modelColor").addEventListener("input",e=>{
- document.querySelectorAll(".face").forEach((face,i)=>{
-  const factors=[1,.75,.85,.65,1.15,.55];
-  face.style.background=e.target.value;
-  face.style.filter=`brightness(${factors[i]})`;
- });
-});
-document.getElementById("solid").addEventListener("change",e=>{
- const size=e.target.value==="cube"?150:150;
- cube.style.width=size+"px";cube.style.height=size+"px";
- document.querySelectorAll(".face").forEach(face=>{
-  face.style.width=size+"px";face.style.height=size+"px";
- });
- const half=size/2;
- document.querySelector(".front").style.transform=`translateZ(${half}px)`;
- document.querySelector(".back").style.transform=`rotateY(180deg) translateZ(${half}px)`;
- document.querySelector(".right").style.transform=`rotateY(90deg) translateZ(${half}px)`;
- document.querySelector(".left").style.transform=`rotateY(-90deg) translateZ(${half}px)`;
- document.querySelector(".top").style.transform=`rotateX(90deg) translateZ(${half}px)`;
- document.querySelector(".bottom").style.transform=`rotateX(-90deg) translateZ(${half}px)`;
-});
-document.getElementById("modelColor").dispatchEvent(new Event("input"));
+stage.addEventListener("pointermove",e=>{if(!dragging)return;ry+=(e.clientX-px)*.009;rx+=(e.clientY-py)*.009;px=e.clientX;py=e.clientY;drawSolid()});
+solidSelect.addEventListener("change",drawSolid);
+modelColor.addEventListener("input",drawSolid);
+sizeControl.addEventListener("input",drawSolid);
 
-// Net patterns and folding preview
-const patterns={
- cross:[-1,0,1,2,4,5],
- line:[0,1,2,3,4,5],
- rectangle:[0,1,2,4,5,6]
+// ==========================================================
+// SECTION 03: True 3D Hinged Nets Folding Simulator (HiDPI)
+// ==========================================================
+const netCanvas = document.getElementById("netCanvas");
+const nCtx = netCanvas.getContext("2d");
+const netStage = document.getElementById("netStage");
+const netSolidSel = document.getElementById("netSolid");
+const foldSlider = document.getElementById("foldSlider");
+const foldPercent = document.getElementById("foldPercent");
+const netPlayBtn = document.getElementById("netPlayBtn");
+const netColorModeBtn = document.getElementById("netColorModeBtn");
+const netAlphaBtn = document.getElementById("netAlphaBtn");
+const netEulerEl = document.getElementById("netEuler");
+
+let nrx = 0.65, nry = -0.58, nDrag = false, npx = 0, npy = 0;
+let netColorful = true, netSeeThrough = false;
+let netPlaying = false, netDir = 1, netAnimId = null;
+
+const PALETTE = ["#3b82f6","#10b981","#f59e0b","#ef4444","#8b5cf6","#06b6d4"];
+const NET_EULER = {
+ cube:{F:6,V:8,E:12},
+ cuboid:{F:6,V:8,E:12},
+ squarePyramid:{F:5,V:5,E:8},
+ triangularPrism:{F:5,V:6,E:9}
 };
-function showNet(){
- const type=document.getElementById("netType").value;
- const net=document.getElementById("netDisplay");
- net.innerHTML="";
- for(let i=0;i<12;i++){
-  const cell=document.createElement("div");
-  const positions=patterns[type];
-  if(positions.includes(i)){cell.textContent="Face";}
-  else{cell.className="empty"}
-  net.appendChild(cell);
+
+function vSub(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]];}
+function vAdd(a,b){return [a[0]+b[0],a[1]+b[1],a[2]+b[2]];}
+function vCross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+function vDot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+function vNorm(a){const l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2]/l];}
+function rotAroundAxis(p, origin, axis, angle){
+ const u = vNorm(axis);
+ const v = vSub(p, origin);
+ const c = Math.cos(angle), s = Math.sin(angle);
+ const uv = vDot(u, v);
+ const cr = vCross(u, v);
+ return vAdd(origin, [
+  v[0]*c + cr[0]*s + u[0]*uv*(1-c),
+  v[1]*c + cr[1]*s + u[1]*uv*(1-c),
+  v[2]*c + cr[2]*s + u[2]*uv*(1-c)
+ ]);
+}
+function rotCam(p){
+ const [x,y,z] = p;
+ const y1 = y*Math.cos(nrx) - z*Math.sin(nrx);
+ const z1 = y*Math.sin(nrx) + z*Math.cos(nrx);
+ const x2 = x*Math.cos(nry) + z1*Math.sin(nry);
+ const z2 = -x*Math.sin(nry) + z1*Math.cos(nry);
+ return [x2, y1, z2];
+}
+
+function buildNetFaces(type, t){
+ const faces = [];
+ if(type === "cube" || type === "cuboid"){
+  const w = type === "cube" ? 1.0 : 1.3;
+  const h = type === "cube" ? 1.0 : 0.72;
+  const d = type === "cube" ? 1.0 : 0.85;
+  const ang = t * (Math.PI / 2);
+
+  const base = [[-w/2,0,-d/2],[w/2,0,-d/2],[w/2,0,d/2],[-w/2,0,d/2]];
+  faces.push({pts:base, color:PALETTE[0], label:"Base"});
+
+  const backRaw = [[-w/2,0,-d/2],[w/2,0,-d/2],[w/2,0,-d/2-h],[-w/2,0,-d/2-h]];
+  const back = backRaw.map(p=>rotAroundAxis(p,[-w/2,0,-d/2],[-1,0,0],ang));
+  faces.push({pts:back, color:PALETTE[1], label:"Back"});
+
+  const frontRaw = [[-w/2,0,d/2],[w/2,0,d/2],[w/2,0,d/2+h],[-w/2,0,d/2+h]];
+  const front = frontRaw.map(p=>rotAroundAxis(p,[-w/2,0,d/2],[1,0,0],ang));
+  faces.push({pts:front, color:PALETTE[2], label:"Front"});
+
+  const leftRaw = [[-w/2,0,-d/2],[-w/2,0,d/2],[-w/2-h,0,d/2],[-w/2-h,0,-d/2]];
+  const left = leftRaw.map(p=>rotAroundAxis(p,[-w/2,0,-d/2],[0,0,1],ang));
+  faces.push({pts:left, color:PALETTE[3], label:"Left"});
+
+  const rightRaw = [[w/2,0,-d/2],[w/2,0,d/2],[w/2+h,0,d/2],[w/2+h,0,-d/2]];
+  const right = rightRaw.map(p=>rotAroundAxis(p,[w/2,0,-d/2],[0,0,-1],ang));
+  faces.push({pts:right, color:PALETTE[4], label:"Right"});
+
+  const topRaw = [[-w/2,0,d/2+h],[w/2,0,d/2+h],[w/2,0,d/2+h+d],[-w/2,0,d/2+h+d]];
+  const topStep1 = topRaw.map(p=>rotAroundAxis(p,[-w/2,0,d/2+h],[1,0,0],ang));
+  const top = topStep1.map(p=>rotAroundAxis(p,[-w/2,0,d/2],[1,0,0],ang));
+  faces.push({pts:top, color:PALETTE[5], label:"Top"});
+ } else if(type === "squarePyramid"){
+  const s = 1.15;
+  const slant = 1.32;
+  const dihedral = Math.acos((s/2)/slant);
+  const foldAng = t * (Math.PI - dihedral);
+  const base = [[-s/2,0,-s/2],[s/2,0,-s/2],[s/2,0,s/2],[-s/2,0,s/2]];
+  faces.push({pts:base, color:PALETTE[0], label:"Base"});
+
+  const hTri = Math.sqrt(slant*slant - (s/2)*(s/2));
+  const f1 = [[-s/2,0,-s/2],[s/2,0,-s/2],[0,0,-s/2-hTri]].map(p=>rotAroundAxis(p,[-s/2,0,-s/2],[-1,0,0],foldAng));
+  const f2 = [[s/2,0,s/2],[-s/2,0,s/2],[0,0,s/2+hTri]].map(p=>rotAroundAxis(p,[-s/2,0,s/2],[1,0,0],foldAng));
+  const f3 = [[-s/2,0,-s/2],[-s/2,0,s/2],[-s/2-hTri,0,0]].map(p=>rotAroundAxis(p,[-s/2,0,-s/2],[0,0,1],foldAng));
+  const f4 = [[s/2,0,-s/2],[s/2,0,s/2],[s/2+hTri,0,0]].map(p=>rotAroundAxis(p,[s/2,0,-s/2],[0,0,-1],foldAng));
+  faces.push({pts:f1,color:PALETTE[1],label:"Face 1"});
+  faces.push({pts:f2,color:PALETTE[2],label:"Face 2"});
+  faces.push({pts:f3,color:PALETTE[3],label:"Face 3"});
+  faces.push({pts:f4,color:PALETTE[4],label:"Face 4"});
+ } else if(type === "triangularPrism"){
+  const s = 1.05, len = 1.45;
+  const hTri = s * Math.sqrt(3) / 2;
+  const foldSide = t * (Math.PI - Math.PI/3);
+  const foldCap = t * (Math.PI / 2);
+
+  const base = [[-s/2,0,-len/2],[s/2,0,-len/2],[s/2,0,len/2],[-s/2,0,len/2]];
+  faces.push({pts:base, color:PALETTE[0], label:"Base"});
+
+  const left = [[-s/2,0,-len/2],[-s/2,0,len/2],[-s/2-s,0,len/2],[-s/2-s,0,-len/2]]
+   .map(p=>rotAroundAxis(p,[-s/2,0,-len/2],[0,0,1],foldSide));
+  const right = [[s/2,0,-len/2],[s/2,0,len/2],[s/2+s,0,len/2],[s/2+s,0,-len/2]]
+   .map(p=>rotAroundAxis(p,[s/2,0,-len/2],[0,0,-1],foldSide));
+  const back = [[-s/2,0,-len/2],[s/2,0,-len/2],[0,0,-len/2-hTri]]
+   .map(p=>rotAroundAxis(p,[-s/2,0,-len/2],[-1,0,0],foldCap));
+  const front = [[-s/2,0,len/2],[s/2,0,len/2],[0,0,len/2+hTri]]
+   .map(p=>rotAroundAxis(p,[-s/2,0,len/2],[1,0,0],foldCap));
+
+  faces.push({pts:left,color:PALETTE[1],label:"Side L"});
+  faces.push({pts:right,color:PALETTE[2],label:"Side R"});
+  faces.push({pts:back,color:PALETTE[3],label:"End 1"});
+  faces.push({pts:front,color:PALETTE[4],label:"End 2"});
  }
- document.getElementById("fold").value=0;
- updateFold();
+ return faces;
 }
-function updateFold(){
- const amount=Number(document.getElementById("fold").value);
- const type=document.getElementById("netType").value;
- document.getElementById("foldText").textContent=
-  amount===0?"Flat net · 0%":amount===100?"Fold preview · 100%":`Fold preview · ${amount}%`;
- const valid=type==="cross";
- document.getElementById("netExplanation").textContent=
-  amount===100
-  ?(valid?"This cross-shaped arrangement is a common valid cube net. A real fold brings its six faces together.":"This arrangement is not a valid cube net: faces would overlap or fail to close.")
-  :"Move the slider to imagine the flat pattern folding into a solid. The preview is a learning aid, not a physical hinge-by-hinge animation.";
+
+function drawNet3D(){
+ const {w:W, h:H, dpr} = syncCanvasSize(netCanvas, netStage);
+ nCtx.setTransform(dpr,0,0,dpr,0,0);
+ nCtx.clearRect(0,0,W,H);
+
+ const type = netSolidSel.value;
+ const t = Number(foldSlider.value) / 100;
+ foldPercent.textContent = `${Math.round(t*100)}%`;
+
+ const info = NET_EULER[type];
+ netEulerEl.innerHTML = `<span class="pill">Faces: ${info.F}</span><span class="pill">Vertices: ${info.V}</span><span class="pill">Edges: ${info.E}</span><span>${info.F} + ${info.V} − ${info.E} = 2 ✓</span>`;
+
+ // Auto-fit scale using the flat unfolded net bounding radius so BOTH flat and folded fit
+ const flatFaces = buildNetFaces(type, 0);
+ let maxR = 0.001;
+ flatFaces.forEach(f=>f.pts.forEach(p=>{
+  const r = Math.hypot(p[0], p[1], p[2]);
+  if(r > maxR) maxR = r;
+ }));
+ const scale = (Math.min(W,H) * 0.42) / maxR;
+
+ const faces = buildNetFaces(type, t);
+ const cx = W/2, cy = H/2 + 8;
+
+ const renderList = faces.map(f=>{
+  const rPts = f.pts.map(rotCam);
+  const zAvg = rPts.reduce((a,p)=>a+p[2],0)/rPts.length;
+  const n = vNorm(vCross(vSub(rPts[1],rPts[0]), vSub(rPts[2],rPts[0])));
+  const light = 0.68 + 0.32 * Math.abs(vDot(n, [0.3, -0.6, 0.7]));
+  return {pts:rPts, z:zAvg, color:netColorful?f.color:"#3b82f6", light};
+ }).sort((a,b)=>a.z - b.z);
+
+ nCtx.save();
+ nCtx.globalAlpha = netSeeThrough ? 0.62 : 0.94;
+ renderList.forEach(f=>{
+  nCtx.beginPath();
+  f.pts.forEach((p,i)=>{
+   const sx = cx + p[0] * scale;
+   const sy = cy - p[1] * scale;
+   i ? nCtx.lineTo(sx, sy) : nCtx.moveTo(sx, sy);
+  });
+  nCtx.closePath();
+  nCtx.fillStyle = shadeColor(f.color, f.light);
+  nCtx.fill();
+  nCtx.strokeStyle = "#0f172a";
+  nCtx.lineWidth = 2;
+  nCtx.lineJoin = "round";
+  nCtx.stroke();
+ });
+ nCtx.restore();
 }
-document.getElementById("fold").addEventListener("input",updateFold);
-document.getElementById("netType").addEventListener("change",showNet);
-showNet();
+
+function setNetFold(val){
+ stopNetPlay();
+ foldSlider.value = val;
+ drawNet3D();
+}
+function resetNetView(){nrx=0.65;nry=-0.58;drawNet3D();}
+function toggleNetColorMode(){
+ netColorful = !netColorful;
+ netColorModeBtn.classList.toggle("active", netColorful);
+ drawNet3D();
+}
+function toggleNetAlpha(){
+ netSeeThrough = !netSeeThrough;
+ netAlphaBtn.classList.toggle("active", netSeeThrough);
+ drawNet3D();
+}
+function stopNetPlay(){
+ netPlaying = false;
+ netPlayBtn.textContent = "▶ Play Fold";
+ if(netAnimId) cancelAnimationFrame(netAnimId);
+}
+function stepNetPlay(){
+ if(!netPlaying) return;
+ let v = Number(foldSlider.value) + netDir * 0.9;
+ if(v >= 100){v = 100; netDir = -1;}
+ else if(v <= 0){v = 0; netDir = 1;}
+ foldSlider.value = v;
+ drawNet3D();
+ netAnimId = requestAnimationFrame(stepNetPlay);
+}
+function toggleNetPlay(){
+ if(netPlaying){stopNetPlay();}
+ else{netPlaying = true; netPlayBtn.textContent = "⏸ Pause"; stepNetPlay();}
+}
+
+netStage.addEventListener("pointerdown",e=>{nDrag=true;npx=e.clientX;npy=e.clientY;netStage.setPointerCapture(e.pointerId)});
+netStage.addEventListener("pointerup",()=>nDrag=false);
+netStage.addEventListener("pointercancel",()=>nDrag=false);
+netStage.addEventListener("pointermove",e=>{
+ if(!nDrag)return;
+ nry += (e.clientX - npx)*0.01;
+ nrx += (e.clientY - npy)*0.01;
+ npx = e.clientX; npy = e.clientY;
+ drawNet3D();
+});
+netSolidSel.addEventListener("change",drawNet3D);
+foldSlider.addEventListener("input",()=>{stopNetPlay();drawNet3D();});
+
+// Resize listener + initial render for both HiDPI canvases
+const ro = new ResizeObserver(()=>{drawSolid(); drawNet3D();});
+ro.observe(stage);
+ro.observe(netStage);
+window.addEventListener("resize", ()=>{drawSolid(); drawNet3D();});
+drawSolid();
+drawNet3D();
 
 // Euler's rule calculator
 function checkEuler(){
@@ -472,4 +748,3 @@ function checkQuiz(){
 </script>
 </body>
 </html>
-
