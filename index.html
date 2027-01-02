@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Visualising Solid Shapes | PIS Ojhar</title>
 <style>
 :root {
@@ -16,6 +16,7 @@ header h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px}
 header p{max-width:720px;line-height:1.7;color:#dbeafe}
 nav{position:sticky;top:0;z-index:10;background:white;display:flex;gap:18px;flex-wrap:wrap;padding:15px 5%;box-shadow:0 3px 14px #10264b12}
 nav a{color:var(--blue);text-decoration:none;font-weight:bold;font-size:14px}
+nav a:hover{text-decoration:underline}
 main{max-width:1150px;margin:auto;padding:24px 18px}
 section{margin:32px 0;scroll-margin-top:75px}
 h2{font-size:27px;margin:0 0 8px}
@@ -25,17 +26,17 @@ h3{margin-top:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 button,select,input{font:inherit}
 button,select{padding:10px 13px;border-radius:10px;border:1px solid var(--line)}
-button{background:var(--blue);color:white;border:0;font-weight:bold;cursor:pointer}
+button{background:var(--blue);color:white;border:0;font-weight:bold;cursor:pointer;transition:background .15s}
 button:hover{background:#174ac0}
 button.secondary{background:#eaf1ff;color:#174ac0}
 button.secondary.active{background:var(--blue);color:white}
 .controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0}
 label{font-size:14px;color:var(--muted)}
 input[type=range]{accent-color:var(--blue);vertical-align:middle}
-input[type=color]{width:43px;height:35px;border:0;background:none;vertical-align:middle}
+input[type=color]{width:43px;height:35px;border:0;background:none;vertical-align:middle;cursor:pointer}
 .info{background:#eff6ff;border-radius:12px;padding:14px;line-height:1.65}
 .shape-card{text-align:center}
-.shape-icon{font-size:45px}
+.shape-icon{font-size:45px;margin-bottom:6px}
 .stage{height:380px;display:block;overflow:hidden;background:radial-gradient(circle,#fff,#eaf2ff);border:1px solid var(--line);border-radius:15px;position:relative;touch-action:none}
 .stage canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
 .stage canvas:active{cursor:grabbing}
@@ -43,10 +44,11 @@ input[type=color]{width:43px;height:35px;border:0;background:none;vertical-align
 .euler-badge span.pill{background:white;border:1px solid #bfdbfe;border-radius:8px;padding:5px 11px}
 
 /* Shadow Play & Slicing Layouts */
-.lab-toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:#f8fbff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.lab-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#f8fbff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px}
 .lab-split{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);gap:16px;align-items:start}
-.lab-canvas-wrap{height:360px;background:linear-gradient(155deg,#0f172a,#1e3a8a);border-radius:15px;overflow:hidden;position:relative;border:1px solid #1e293b}
-.lab-canvas-wrap canvas{width:100%;height:100%;display:block}
+.lab-canvas-wrap{height:360px;background:linear-gradient(155deg,#0f172a,#1e3a8a);border-radius:15px;overflow:hidden;position:relative;border:1px solid #1e293b;touch-action:none}
+.lab-canvas-wrap canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.lab-canvas-wrap canvas:active{cursor:grabbing}
 .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
 .proj-card{background:#f8fbff;border:2px solid var(--line);border-radius:12px;padding:8px;text-align:center}
 .proj-card.active{border-color:var(--blue);background:#eff6ff}
@@ -87,7 +89,7 @@ footer{text-align:center;background:#14284b;color:white;padding:30px;margin-top:
 
 <header>
  <div style="max-width:1150px;margin:auto">
-  <p style="letter-spacing:2px;font-weight:bold">MATHEMATICS • INTERACTIVE LEARNING LAB</p>
+  <p style="letter-spacing:2px;font-weight:bold;margin:0 0 8px">MATHEMATICS • INTERACTIVE LEARNING LAB</p>
   <h1>Visualising Solid Shapes</h1>
   <p>Discover 3D shapes, fold nets, rotate solids, explore shadow play, slice cross-sections and learn geometry by experimenting.</p>
   <strong>Classroom learning made interactive</strong>
@@ -98,15 +100,16 @@ footer{text-align:center;background:#14284b;color:white;padding:30px;margin-top:
  <a href="#learn">Explore</a>
  <a href="#simulator">3D Simulator</a>
  <a href="#nets">3D Nets</a>
+ <a href="#sketch">Sketches</a>
  <a href="#shadows">Shadow Play</a>
  <a href="#slicing">Cutting &amp; Slicing</a>
- <a href="#sketch">Sketches</a>
  <a href="#views">Views</a>
  <a href="#euler">Euler's Rule</a>
  <a href="#quiz">Quiz</a>
 </nav>
 
 <main>
+<!-- 01 Explore solid shapes -->
 <section id="learn">
  <h2>01 · Explore solid shapes</h2>
  <p class="sub">A solid is a three-dimensional object. It has length, breadth and height.</p>
@@ -120,6 +123,7 @@ footer{text-align:center;background:#14284b;color:white;padding:30px;margin-top:
  </div>
 </section>
 
+<!-- 02 Interactive 3D simulator -->
 <section id="simulator">
  <h2>02 · Interactive 3D simulator</h2>
  <p class="sub">Drag the model to rotate it. Change the colour and size.</p>
@@ -138,7 +142,7 @@ footer{text-align:center;background:#14284b;color:white;padding:30px;margin-top:
    </label>
    <label>Colour <input type="color" id="modelColor" value="#60a5fa"></label>
    <label>Size <input type="range" id="modelSize" min="50" max="125" value="95"></label>
-   <button class="secondary" onclick="resetModel()">Reset view</button>
+   <button type="button" class="secondary" onclick="resetModel()">Reset view</button>
   </div>
   <div class="stage" id="stage">
    <canvas id="solidCanvas" aria-label="Interactive rotatable 3D solid"></canvas>
@@ -147,6 +151,7 @@ footer{text-align:center;background:#14284b;color:white;padding:30px;margin-top:
  </div>
 </section>
 
+<!-- 03 3D Shapes & Folding Nets Simulator -->
 <section id="nets">
  <h2>03 · 3D Shapes &amp; Folding Nets Simulator</h2>
  <p class="sub">Drag to rotate the 3D view while you fold or unfold each net around its real hinged edges.</p>
@@ -160,12 +165,12 @@ footer{text-align:center;background:#14284b;color:white;padding:30px;margin-top:
      <option value="triangularPrism">Triangular Prism</option>
     </select>
    </label>
-   <button id="netPlayBtn" onclick="toggleNetPlay()">▶ Play Fold</button>
-   <button class="secondary" onclick="setNetFold(0)">Unfold (0%)</button>
-   <button class="secondary" onclick="setNetFold(100)">Fold (100%)</button>
-   <button class="secondary active" id="netColorModeBtn" onclick="toggleNetColorMode()">Colorful faces</button>
-   <button class="secondary" id="netAlphaBtn" onclick="toggleNetAlpha()">See-through</button>
-   <button class="secondary" onclick="resetNetView()">Reset view</button>
+   <button type="button" id="netPlayBtn" onclick="toggleNetPlay()">▶ Play Fold</button>
+   <button type="button" class="secondary" onclick="setNetFold(0)">Unfold (0%)</button>
+   <button type="button" class="secondary" onclick="setNetFold(100)">Fold (100%)</button>
+   <button type="button" class="secondary active" id="netColorModeBtn" onclick="toggleNetColorMode()">Colorful faces</button>
+   <button type="button" class="secondary" id="netAlphaBtn" onclick="toggleNetAlpha()">See-through</button>
+   <button type="button" class="secondary" onclick="resetNetView()">Reset view</button>
   </div>
   <div class="controls">
    <label style="flex:1;min-width:220px">Fold amount:
@@ -185,6 +190,7 @@ footer{text-align:center;background:#14284b;color:white;padding:30px;margin-top:
  </div>
 </section>
 
+<!-- 04 Oblique & Isometric Sketch Studio -->
 <section id="sketch" class="sketch-studio">
  <h2>04 · ✨ Oblique &amp; Isometric Sketch Studio</h2>
  <p class="sub">Choose a solid shape and see its matching oblique and isometric sketches. Change the colour to customise your drawings.</p>
@@ -213,9 +219,10 @@ footer{text-align:center;background:#14284b;color:white;padding:30px;margin-top:
  </div>
 </section>
 
+<!-- 05 Light Source & Shadow Play -->
 <section id="shadows">
  <h2>05 · 🔦 Light Source &amp; Shadow Play</h2>
- <p class="sub">Explore shadow play by moving the light source. See how 3D solids cast different 2D shadows on screens from the front, top, and side.</p>
+ <p class="sub">Drag the 3D scene to orbit and move the light source. See how real 3D solids cast 2D shadows on the floor or projection screen.</p>
  <div class="card">
   <div class="lab-toolbar">
    <label>Choose solid
@@ -229,18 +236,19 @@ footer{text-align:center;background:#14284b;color:white;padding:30px;margin-top:
      <option value="triangularPrism">Triangular Prism</option>
     </select>
    </label>
-   <button class="secondary" id="btnTopLight" onclick="setLightMode('top')">🔦 Top Light</button>
-   <button class="secondary" id="btnFrontLight" onclick="setLightMode('front')">🔦 Front Light</button>
-   <button class="secondary active" id="btnSideLight" onclick="setLightMode('side')">🔦 Side Light</button>
-   <button class="secondary" id="btnCustomLight" onclick="setLightMode('custom')">🎛 Custom Angle</button>
+   <button type="button" class="secondary" id="btnTopLight" onclick="setLightMode('top')">🔦 Top Light</button>
+   <button type="button" class="secondary" id="btnFrontLight" onclick="setLightMode('front')">🔦 Front Light</button>
+   <button type="button" class="secondary active" id="btnSideLight" onclick="setLightMode('side')">🔦 Side Light</button>
+   <button type="button" class="secondary" id="btnCustomLight" onclick="setLightMode('custom')">🎛 Custom Angle</button>
    <label>Angle <input type="range" id="lightAngle" min="-90" max="90" value="0" style="width:90px"></label>
    <label>Intensity <input type="range" id="torchIntensity" min="30" max="100" value="82" style="width:85px"></label>
    <label>Shadow <input type="range" id="shadowDarkness" min="25" max="95" value="72" style="width:85px"></label>
    <label class="toggle-pill"><input type="checkbox" id="showRays" checked> Show Light Rays</label>
+   <button type="button" class="secondary" onclick="resetShadowView()">Reset 3D View</button>
   </div>
   <div class="lab-split">
    <div class="lab-canvas-wrap" id="shadowWrap">
-    <canvas id="shadowCanvas" aria-label="Light source and shadow play scene"></canvas>
+    <canvas id="shadowCanvas" aria-label="Interactive 3D light source and shadow play scene"></canvas>
    </div>
    <div>
     <div class="proj-grid">
@@ -254,6 +262,7 @@ footer{text-align:center;background:#14284b;color:white;padding:30px;margin-top:
  </div>
 </section>
 
+<!-- 06 Slicing & Cutting Solids -->
 <section id="slicing">
  <h2>06 · 🔪 Slicing &amp; Cutting Solids (Cross-Sections)</h2>
  <p class="sub">Cut 3D shapes horizontally or vertically to discover their 2D cross-sections. Slide the blade to slice through the solid!</p>
@@ -270,15 +279,16 @@ footer{text-align:center;background:#14284b;color:white;padding:30px;margin-top:
      <option value="triangularPrism">Triangular Prism</option>
     </select>
    </label>
-   <button class="secondary active" id="btnCutH" onclick="setCutDir('horizontal')">↔ Horizontal Cut</button>
-   <button class="secondary" id="btnCutV" onclick="setCutDir('vertical')">↕ Vertical Cut</button>
+   <button type="button" class="secondary active" id="btnCutH" onclick="setCutDir('horizontal')">↔ Horizontal Cut</button>
+   <button type="button" class="secondary" id="btnCutV" onclick="setCutDir('vertical')">↕ Vertical Cut</button>
    <label>Cut Position:
     <input type="range" id="slicePos" min="15" max="85" value="50" style="width:120px">
     <strong id="slicePosLbl">50%</strong>
    </label>
    <label class="toggle-pill"><input type="checkbox" id="separateHalves" checked> Separate Halves</label>
-   <button id="sliceAnimBtn" onclick="toggleSliceAnim()">▶ Animate Slice</button>
-   <button class="secondary" onclick="resetSlice()">Reset Solid</button>
+   <button type="button" id="sliceAnimBtn" onclick="toggleSliceAnim()">▶ Animate Slice</button>
+   <button type="button" class="secondary" onclick="resetSlice()">Reset Solid</button>
+   <button type="button" class="secondary" onclick="resetSliceView()">Reset 3D View</button>
   </div>
   <div class="lab-split">
    <div class="lab-canvas-wrap" id="sliceWrap">
@@ -294,6 +304,7 @@ footer{text-align:center;background:#14284b;color:white;padding:30px;margin-top:
  </div>
 </section>
 
+<!-- 07 Views of a solid -->
 <section id="views">
  <h2>07 · Views of a solid</h2>
  <div class="card">
@@ -307,6 +318,7 @@ footer{text-align:center;background:#14284b;color:white;padding:30px;margin-top:
  </div>
 </section>
 
+<!-- 08 Faces, edges and vertices -->
 <section id="euler">
  <h2>08 · Faces, edges and vertices</h2>
  <div class="card">
@@ -322,18 +334,19 @@ footer{text-align:center;background:#14284b;color:white;padding:30px;margin-top:
    <label>Faces <input type="number" id="f" value="6" min="0" max="50" style="width:65px"></label>
    <label>Vertices <input type="number" id="v" value="8" min="0" max="50" style="width:65px"></label>
    <label>Edges <input type="number" id="e" value="12" min="0" max="50" style="width:65px"></label>
-   <button onclick="checkEuler()">Check</button>
+   <button type="button" onclick="checkEuler()">Check</button>
   </div>
   <p id="eulerResult" class="info">Enter the values and check Euler's rule.</p>
  </div>
 </section>
 
+<!-- 09 Knowledge challenge -->
 <section id="quiz">
  <h2>09 · Knowledge challenge</h2>
  <p class="sub">Answer all four questions and check your score.</p>
  <div class="card">
   <div id="questions"></div>
-  <button onclick="checkQuiz()">Check my answers</button>
+  <button type="button" onclick="checkQuiz()">Check my answers</button>
   <p id="quizResult" class="info">Your result will appear here.</p>
  </div>
 </section>
@@ -346,129 +359,193 @@ footer{text-align:center;background:#14284b;color:white;padding:30px;margin-top:
 </footer>
 
 <script>
-// Shared HiDPI canvas sizing helper
+// Shared HiDPI canvas sizing helper with zero-size guards
 function syncCanvasSize(canvas, container){
- const dpr = window.devicePixelRatio || 1;
- const w = Math.max(100, container.clientWidth);
- const h = Math.max(100, container.clientHeight);
- if(canvas.width !== Math.round(w*dpr) || canvas.height !== Math.round(h*dpr)){
-  canvas.width = Math.round(w*dpr);
-  canvas.height = Math.round(h*dpr);
+ const dpr = Math.max(1, window.devicePixelRatio || 1);
+ const w = Math.max(120, (container && container.clientWidth) || canvas.clientWidth || 600);
+ const h = Math.max(120, (container && container.clientHeight) || canvas.clientHeight || 320);
+ const targetW = Math.round(w * dpr);
+ const targetH = Math.round(h * dpr);
+ if(canvas.width !== targetW || canvas.height !== targetH){
+  canvas.width = targetW;
+  canvas.height = targetH;
  }
  return {w, h, dpr};
 }
 
-function shadeColor(hex,factor){
- const n=parseInt(hex.slice(1),16);
- const r=Math.min(255,Math.max(0,Math.round(((n>>16)&255)*factor)));
- const g=Math.min(255,Math.max(0,Math.round(((n>>8)&255)*factor)));
- const b=Math.min(255,Math.max(0,Math.round((n&255)*factor)));
+function shadeColor(hex, factor){
+ const clean = (typeof hex === "string" && /^#[0-9a-fA-F]{6}$/.test(hex)) ? hex : "#60a5fa";
+ const n = parseInt(clean.slice(1), 16);
+ const f = Number.isFinite(factor) ? factor : 1;
+ const r = Math.min(255, Math.max(0, Math.round(((n >> 16) & 255) * f)));
+ const g = Math.min(255, Math.max(0, Math.round(((n >> 8) & 255) * f)));
+ const b = Math.min(255, Math.max(0, Math.round((n & 255) * f)));
  return `rgb(${r},${g},${b})`;
 }
 
-// ======================================================
-// SECTION 02: Interactive 3D renderer (Auto-fit HiDPI)
-// ======================================================
-const solidCanvas=document.getElementById("solidCanvas");
-const ctx3=solidCanvas.getContext("2d");
-const stage=document.getElementById("stage");
-let rx=-.42,ry=-.65,dragging=false,px=0,py=0;
-const modelColor=document.getElementById("modelColor");
-const solidSelect=document.getElementById("solid");
-const sizeControl=document.getElementById("modelSize");
-
-function resetModel(){rx=-.42;ry=-.65;sizeControl.value=95;drawSolid();}
-function rotate3(p){
- let [x,y,z]=p, a=rx,b=ry;
- let y1=y*Math.cos(a)-z*Math.sin(a),z1=y*Math.sin(a)+z*Math.cos(a);
- let x2=x*Math.cos(b)+z1*Math.sin(b),z2=-x*Math.sin(b)+z1*Math.cos(b);
- return [x2,y1,z2];
+// Vector math helpers with NaN & division-by-zero guards
+function vSub(a, b){return [a[0]-b[0], a[1]-b[1], a[2]-b[2]];}
+function vAdd(a, b){return [a[0]+b[0], a[1]+b[1], a[2]+b[2]];}
+function vCross(a, b){return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];}
+function vDot(a, b){return a[0]*b[0] + a[1]*b[1] + a[2]*b[2];}
+function vNorm(a){
+ const l = Math.hypot(a[0], a[1], a[2]);
+ if(!Number.isFinite(l) || l < 1e-7) return [0, 1, 0];
+ return [a[0]/l, a[1]/l, a[2]/l];
 }
+function rotAroundAxis(p, origin, axis, angle){
+ const u = vNorm(axis);
+ const v = vSub(p, origin);
+ const c = Math.cos(angle), s = Math.sin(angle);
+ const uv = vDot(u, v);
+ const cr = vCross(u, v);
+ return vAdd(origin, [
+  v[0]*c + cr[0]*s + u[0]*uv*(1-c),
+  v[1]*c + cr[1]*s + u[1]*uv*(1-c),
+  v[2]*c + cr[2]*s + u[2]*uv*(1-c)
+ ]);
+}
+
+// ======================================================
+// SECTION 02: Interactive 3D simulator (Auto-fit HiDPI)
+// ======================================================
+const solidCanvas = document.getElementById("solidCanvas");
+const ctx3 = solidCanvas ? solidCanvas.getContext("2d") : null;
+const stage = document.getElementById("stage");
+const modelColor = document.getElementById("modelColor");
+const solidSelect = document.getElementById("solid");
+const sizeControl = document.getElementById("modelSize");
+let rx = -0.42, ry = -0.65, dragging = false, px = 0, py = 0;
+
+function resetModel(){
+ rx = -0.42; ry = -0.65;
+ if(sizeControl) sizeControl.value = 95;
+ drawSolid();
+}
+window.resetModel = resetModel;
+
+function rotate3(p){
+ const [x, y, z] = p;
+ const y1 = y*Math.cos(rx) - z*Math.sin(rx);
+ const z1 = y*Math.sin(rx) + z*Math.cos(rx);
+ const x2 = x*Math.cos(ry) + z1*Math.sin(ry);
+ const z2 = -x*Math.sin(ry) + z1*Math.cos(ry);
+ return [x2, y1, z2];
+}
+
 function drawSolid(){
+ if(!solidCanvas || !ctx3 || !stage) return;
  const {w:W, h:H, dpr} = syncCanvasSize(solidCanvas, stage);
- ctx3.setTransform(dpr,0,0,dpr,0,0);
- ctx3.clearRect(0,0,W,H);
+ ctx3.setTransform(dpr, 0, 0, dpr, 0, 0);
+ ctx3.clearRect(0, 0, W, H);
 
- const type=solidSelect.value;
- const userFactor=Number(sizeControl.value)/100;
- const faces=[];
- const add=(pts,shade)=>faces.push({pts,shade});
- const ring=(z,r,n=40)=>Array.from({length:n},(_,i)=>[r*Math.cos(i*2*Math.PI/n),r*Math.sin(i*2*Math.PI/n),z]);
+ const type = solidSelect ? solidSelect.value : "cube";
+ const colorHex = modelColor ? modelColor.value : "#60a5fa";
+ const userFactor = (sizeControl ? Number(sizeControl.value) : 95) / 100;
 
- if(type==="sphere"){
-  const radius = Math.min(W,H) * 0.31 * userFactor;
-  const c=ctx3.createRadialGradient(W/2 - radius*0.3, H/2 - radius*0.35, radius*0.08, W/2, H/2, radius*1.05);
-  c.addColorStop(0,"#ffffff");
-  c.addColorStop(.25,shadeColor(modelColor.value,1.2));
-  c.addColorStop(1,shadeColor(modelColor.value,.42));
-  ctx3.save();ctx3.translate(W/2,H/2);ctx3.rotate(ry*.18);
-  ctx3.beginPath();ctx3.arc(0,0,radius,0,Math.PI*2);ctx3.fillStyle=c;ctx3.fill();
-  ctx3.strokeStyle="#173d69";ctx3.lineWidth=2.5;ctx3.stroke();
-  ctx3.beginPath();ctx3.ellipse(0,0,radius,radius*.32,0,0,Math.PI*2);
-  ctx3.strokeStyle="#ffffffaa";ctx3.setLineDash([7,5]);ctx3.stroke();ctx3.setLineDash([]);
+ if(type === "sphere"){
+  const radius = Math.min(W, H) * 0.31 * userFactor;
+  const grad = ctx3.createRadialGradient(W/2 - radius*0.3, H/2 - radius*0.35, radius*0.08, W/2, H/2, radius*1.05);
+  grad.addColorStop(0, "#ffffff");
+  grad.addColorStop(0.25, shadeColor(colorHex, 1.2));
+  grad.addColorStop(1, shadeColor(colorHex, 0.42));
+  ctx3.save();
+  ctx3.translate(W/2, H/2);
+  ctx3.rotate(ry * 0.18);
+  ctx3.beginPath();
+  ctx3.arc(0, 0, radius, 0, Math.PI*2);
+  ctx3.fillStyle = grad;
+  ctx3.fill();
+  ctx3.strokeStyle = "#173d69";
+  ctx3.lineWidth = 2.5;
+  ctx3.stroke();
+  ctx3.beginPath();
+  ctx3.ellipse(0, 0, radius, radius*0.32, 0, 0, Math.PI*2);
+  ctx3.strokeStyle = "#ffffffaa";
+  ctx3.setLineDash([7, 5]);
+  ctx3.stroke();
+  ctx3.setLineDash([]);
   ctx3.restore();
   return;
  }
 
- if(type==="cube"||type==="cuboid"){
-  let x=type==="cube"?1:1.35,y=1,z=type==="cube"?1:.75;
-  const v=[[-x,-y,-z],[x,-y,-z],[x,y,-z],[-x,y,-z],[-x,-y,z],[x,-y,z],[x,y,z],[-x,y,z]];
-  [[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]].forEach((f,i)=>add(f.map(j=>v[j]),[.72,.95,.8,.62,.55,1][i]));
- }else if(type==="squarePyramid"){
-  const v=[[-1,-.75,-1],[1,-.75,-1],[1,-.75,1],[-1,-.75,1],[0,1.15,0]];
-  [[0,1,4],[1,2,4],[2,3,4],[3,0,4],[0,3,2,1]].forEach((f,i)=>add(f.map(j=>v[j]),[.95,.7,.55,.8,.45][i]));
- }else if(type==="triangularPrism"){
-  const v=[[-1,-.75,-.7],[1,-.75,-.7],[0,.95,-.7],[-1,-.75,.7],[1,-.75,.7],[0,.95,.7]];
-  [[0,1,2],[3,5,4],[0,3,4,1],[1,4,5,2],[2,5,3,0]].forEach((f,i)=>add(f.map(j=>v[j]),[1,.7,.8,.58,.48][i]));
- }else{
-  const n=40,top=ring(.85,1,n),bottom=ring(-.85,1,n);
-  if(type==="cylinder"){
-   for(let i=0;i<n;i++)add([bottom[i],bottom[(i+1)%n],top[(i+1)%n],top[i]],.55+.4*(i/n));
-   add(top,1.08);add(bottom,.48);
-  }else if(type==="cone"){
-   const apex=[0,1.15,0];
-   for(let i=0;i<n;i++)add([bottom[i],bottom[(i+1)%n],apex],.5+.48*(i/n));
-   add(bottom,.48);
+ const faces = [];
+ const add = (pts, shade) => faces.push({pts, shade});
+ const ring = (z, r, n=40) => Array.from({length:n}, (_, i) => [r*Math.cos(i*2*Math.PI/n), r*Math.sin(i*2*Math.PI/n), z]);
+
+ if(type === "cube" || type === "cuboid"){
+  const x = type === "cube" ? 1 : 1.35, y = 1, z = type === "cube" ? 1 : 0.75;
+  const v = [[-x,-y,-z],[x,-y,-z],[x,y,-z],[-x,y,-z],[-x,-y,z],[x,-y,z],[x,y,z],[-x,y,z]];
+  [[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]].forEach((f, i) => add(f.map(j => v[j]), [0.72,0.95,0.8,0.62,0.55,1][i]));
+ } else if(type === "squarePyramid"){
+  const v = [[-1,-0.75,-1],[1,-0.75,-1],[1,-0.75,1],[-1,-0.75,1],[0,1.15,0]];
+  [[0,1,4],[1,2,4],[2,3,4],[3,0,4],[0,3,2,1]].forEach((f, i) => add(f.map(j => v[j]), [0.95,0.7,0.55,0.8,0.45][i]));
+ } else if(type === "triangularPrism"){
+  const v = [[-1,-0.75,-0.7],[1,-0.75,-0.7],[0,0.95,-0.7],[-1,-0.75,0.7],[1,-0.75,0.7],[0,0.95,0.7]];
+  [[0,1,2],[3,5,4],[0,3,4,1],[1,4,5,2],[2,5,3,0]].forEach((f, i) => add(f.map(j => v[j]), [1,0.7,0.8,0.58,0.48][i]));
+ } else {
+  const n = 40, top = ring(0.85, 1, n), bottom = ring(-0.85, 1, n);
+  if(type === "cylinder"){
+   for(let i=0;i<n;i++) add([bottom[i], bottom[(i+1)%n], top[(i+1)%n], top[i]], 0.55 + 0.4*(i/n));
+   add(top, 1.08);
+   add(bottom, 0.48);
+  } else {
+   const apex = [0, 1.15, 0];
+   for(let i=0;i<n;i++) add([bottom[i], bottom[(i+1)%n], apex], 0.5 + 0.48*(i/n));
+   add(bottom, 0.48);
   }
  }
 
  let maxR = 0.001;
- faces.forEach(f=>f.pts.forEach(p=>{
+ faces.forEach(f => f.pts.forEach(p => {
   const r = Math.hypot(p[0], p[1], p[2]);
   if(r > maxR) maxR = r;
  }));
- const scale = (Math.min(W,H) * 0.37 / maxR) * userFactor;
+ const scale = (Math.min(W, H) * 0.37 / maxR) * userFactor;
 
- const projected=faces.map(f=>{
-  const pts=f.pts.map(p=>rotate3(p));
-  const z=pts.reduce((a,p)=>a+p[2],0)/pts.length;
-  return {pts,z,shade:f.shade};
- }).sort((a,b)=>a.z-b.z);
+ const projected = faces.map(f => {
+  const pts = f.pts.map(rotate3);
+  const z = pts.reduce((a, p) => a + p[2], 0) / pts.length;
+  return {pts, z, shade: f.shade};
+ }).sort((a, b) => a.z - b.z);
 
- projected.forEach(f=>{
+ projected.forEach(f => {
   ctx3.beginPath();
-  f.pts.forEach((p,i)=>{const x=W/2+p[0]*scale,y=H/2-p[1]*scale;i?ctx3.lineTo(x,y):ctx3.moveTo(x,y)});
+  f.pts.forEach((p, i) => {
+   const x = W/2 + p[0]*scale;
+   const y = H/2 - p[1]*scale;
+   if(i === 0) ctx3.moveTo(x, y); else ctx3.lineTo(x, y);
+  });
   ctx3.closePath();
-  ctx3.fillStyle=shadeColor(modelColor.value,f.shade);
+  ctx3.fillStyle = shadeColor(colorHex, f.shade);
   ctx3.fill();
-  ctx3.strokeStyle="#173d69";
-  ctx3.lineWidth=2;
+  ctx3.strokeStyle = "#173d69";
+  ctx3.lineWidth = 2;
   ctx3.stroke();
  });
 }
-stage.addEventListener("pointerdown",e=>{dragging=true;px=e.clientX;py=e.clientY;stage.setPointerCapture(e.pointerId)});
-stage.addEventListener("pointerup",()=>dragging=false);
-stage.addEventListener("pointercancel",()=>dragging=false);
-stage.addEventListener("pointermove",e=>{if(!dragging)return;ry+=(e.clientX-px)*.009;rx+=(e.clientY-py)*.009;px=e.clientX;py=e.clientY;drawSolid()});
-solidSelect.addEventListener("change",drawSolid);
-modelColor.addEventListener("input",drawSolid);
-sizeControl.addEventListener("input",drawSolid);
+
+if(stage){
+ stage.addEventListener("pointerdown", e => {dragging = true; px = e.clientX; py = e.clientY; stage.setPointerCapture(e.pointerId);});
+ stage.addEventListener("pointerup", () => {dragging = false;});
+ stage.addEventListener("pointercancel", () => {dragging = false;});
+ stage.addEventListener("pointermove", e => {
+  if(!dragging) return;
+  ry += (e.clientX - px) * 0.009;
+  rx += (e.clientY - py) * 0.009;
+  px = e.clientX; py = e.clientY;
+  drawSolid();
+ });
+}
+if(solidSelect) solidSelect.addEventListener("change", drawSolid);
+if(modelColor) modelColor.addEventListener("input", drawSolid);
+if(sizeControl) sizeControl.addEventListener("input", drawSolid);
 
 // ==========================================================
 // SECTION 03: True 3D Hinged Nets Folding Simulator (HiDPI)
 // ==========================================================
 const netCanvas = document.getElementById("netCanvas");
-const nCtx = netCanvas.getContext("2d");
+const nCtx = netCanvas ? netCanvas.getContext("2d") : null;
 const netStage = document.getElementById("netStage");
 const netSolidSel = document.getElementById("netSolid");
 const foldSlider = document.getElementById("foldSlider");
@@ -484,31 +561,14 @@ let netPlaying = false, netDir = 1, netAnimId = null;
 
 const PALETTE = ["#3b82f6","#10b981","#f59e0b","#ef4444","#8b5cf6","#06b6d4"];
 const NET_EULER = {
- cube:{F:6,V:8,E:12},
- cuboid:{F:6,V:8,E:12},
- squarePyramid:{F:5,V:5,E:8},
- triangularPrism:{F:5,V:6,E:9}
+ cube:{F:6, V:8, E:12},
+ cuboid:{F:6, V:8, E:12},
+ squarePyramid:{F:5, V:5, E:8},
+ triangularPrism:{F:5, V:6, E:9}
 };
 
-function vSub(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]];}
-function vAdd(a,b){return [a[0]+b[0],a[1]+b[1],a[2]+b[2]];}
-function vCross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
-function vDot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
-function vNorm(a){const l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2]/l];}
-function rotAroundAxis(p, origin, axis, angle){
- const u = vNorm(axis);
- const v = vSub(p, origin);
- const c = Math.cos(angle), s = Math.sin(angle);
- const uv = vDot(u, v);
- const cr = vCross(u, v);
- return vAdd(origin, [
-  v[0]*c + cr[0]*s + u[0]*uv*(1-c),
-  v[1]*c + cr[1]*s + u[1]*uv*(1-c),
-  v[2]*c + cr[2]*s + u[2]*uv*(1-c)
- ]);
-}
 function rotCam(p){
- const [x,y,z] = p;
+ const [x, y, z] = p;
  const y1 = y*Math.cos(nrx) - z*Math.sin(nrx);
  const z1 = y*Math.sin(nrx) + z*Math.cos(nrx);
  const x2 = x*Math.cos(nry) + z1*Math.sin(nry);
@@ -524,82 +584,74 @@ function buildNetFaces(type, t){
   const d = type === "cube" ? 1.0 : 0.85;
   const ang = t * (Math.PI / 2);
 
-  const base = [[-w/2,0,-d/2],[w/2,0,-d/2],[w/2,0,d/2],[-w/2,0,d/2]];
-  faces.push({pts:base, color:PALETTE[0]});
-
-  const back = [[-w/2,0,-d/2],[w/2,0,-d/2],[w/2,0,-d/2-h],[-w/2,0,-d/2-h]].map(p=>rotAroundAxis(p,[-w/2,0,-d/2],[-1,0,0],ang));
-  faces.push({pts:back, color:PALETTE[1]});
-
-  const front = [[-w/2,0,d/2],[w/2,0,d/2],[w/2,0,d/2+h],[-w/2,0,d/2+h]].map(p=>rotAroundAxis(p,[-w/2,0,d/2],[1,0,0],ang));
-  faces.push({pts:front, color:PALETTE[2]});
-
-  const left = [[-w/2,0,-d/2],[-w/2,0,d/2],[-w/2-h,0,d/2],[-w/2-h,0,-d/2]].map(p=>rotAroundAxis(p,[-w/2,0,-d/2],[0,0,1],ang));
-  faces.push({pts:left, color:PALETTE[3]});
-
-  const right = [[w/2,0,-d/2],[w/2,0,d/2],[w/2+h,0,d/2],[w/2+h,0,-d/2]].map(p=>rotAroundAxis(p,[w/2,0,-d/2],[0,0,-1],ang));
-  faces.push({pts:right, color:PALETTE[4]});
-
+  faces.push({pts:[[-w/2,0,-d/2],[w/2,0,-d/2],[w/2,0,d/2],[-w/2,0,d/2]], color:PALETTE[0]});
+  faces.push({pts:[[-w/2,0,-d/2],[w/2,0,-d/2],[w/2,0,-d/2-h],[-w/2,0,-d/2-h]].map(p => rotAroundAxis(p,[-w/2,0,-d/2],[-1,0,0],ang)), color:PALETTE[1]});
+  faces.push({pts:[[-w/2,0,d/2],[w/2,0,d/2],[w/2,0,d/2+h],[-w/2,0,d/2+h]].map(p => rotAroundAxis(p,[-w/2,0,d/2],[1,0,0],ang)), color:PALETTE[2]});
+  faces.push({pts:[[-w/2,0,-d/2],[-w/2,0,d/2],[-w/2-h,0,d/2],[-w/2-h,0,-d/2]].map(p => rotAroundAxis(p,[-w/2,0,-d/2],[0,0,1],ang)), color:PALETTE[3]});
+  faces.push({pts:[[w/2,0,-d/2],[w/2,0,d/2],[w/2+h,0,d/2],[w/2+h,0,-d/2]].map(p => rotAroundAxis(p,[w/2,0,-d/2],[0,0,-1],ang)), color:PALETTE[4]});
   const topRaw = [[-w/2,0,d/2+h],[w/2,0,d/2+h],[w/2,0,d/2+h+d],[-w/2,0,d/2+h+d]];
-  const top = topRaw.map(p=>rotAroundAxis(p,[-w/2,0,d/2+h],[1,0,0],ang)).map(p=>rotAroundAxis(p,[-w/2,0,d/2],[1,0,0],ang));
-  faces.push({pts:top, color:PALETTE[5]});
+  faces.push({pts:topRaw.map(p => rotAroundAxis(p,[-w/2,0,d/2+h],[1,0,0],ang)).map(p => rotAroundAxis(p,[-w/2,0,d/2],[1,0,0],ang)), color:PALETTE[5]});
  } else if(type === "squarePyramid"){
   const s = 1.15, slant = 1.32;
-  const dihedral = Math.acos((s/2)/slant);
+  const dihedral = Math.acos(Math.max(-1, Math.min(1, (s/2)/slant)));
   const foldAng = t * (Math.PI - dihedral);
-  const hTri = Math.sqrt(slant*slant - (s/2)*(s/2));
+  const hTri = Math.sqrt(Math.max(0.01, slant*slant - (s/2)*(s/2)));
   faces.push({pts:[[-s/2,0,-s/2],[s/2,0,-s/2],[s/2,0,s/2],[-s/2,0,s/2]], color:PALETTE[0]});
-  faces.push({pts:[[-s/2,0,-s/2],[s/2,0,-s/2],[0,0,-s/2-hTri]].map(p=>rotAroundAxis(p,[-s/2,0,-s/2],[-1,0,0],foldAng)), color:PALETTE[1]});
-  faces.push({pts:[[s/2,0,s/2],[-s/2,0,s/2],[0,0,s/2+hTri]].map(p=>rotAroundAxis(p,[-s/2,0,s/2],[1,0,0],foldAng)), color:PALETTE[2]});
-  faces.push({pts:[[-s/2,0,-s/2],[-s/2,0,s/2],[-s/2-hTri,0,0]].map(p=>rotAroundAxis(p,[-s/2,0,-s/2],[0,0,1],foldAng)), color:PALETTE[3]});
-  faces.push({pts:[[s/2,0,-s/2],[s/2,0,s/2],[s/2+hTri,0,0]].map(p=>rotAroundAxis(p,[s/2,0,-s/2],[0,0,-1],foldAng)), color:PALETTE[4]});
+  faces.push({pts:[[-s/2,0,-s/2],[s/2,0,-s/2],[0,0,-s/2-hTri]].map(p => rotAroundAxis(p,[-s/2,0,-s/2],[-1,0,0],foldAng)), color:PALETTE[1]});
+  faces.push({pts:[[s/2,0,s/2],[-s/2,0,s/2],[0,0,s/2+hTri]].map(p => rotAroundAxis(p,[-s/2,0,s/2],[1,0,0],foldAng)), color:PALETTE[2]});
+  faces.push({pts:[[-s/2,0,-s/2],[-s/2,0,s/2],[-s/2-hTri,0,0]].map(p => rotAroundAxis(p,[-s/2,0,-s/2],[0,0,1],foldAng)), color:PALETTE[3]});
+  faces.push({pts:[[s/2,0,-s/2],[s/2,0,s/2],[s/2+hTri,0,0]].map(p => rotAroundAxis(p,[s/2,0,-s/2],[0,0,-1],foldAng)), color:PALETTE[4]});
  } else if(type === "triangularPrism"){
   const s = 1.05, len = 1.45, hTri = s * Math.sqrt(3) / 2;
   const foldSide = t * (Math.PI - Math.PI/3);
   const foldCap = t * (Math.PI / 2);
   faces.push({pts:[[-s/2,0,-len/2],[s/2,0,-len/2],[s/2,0,len/2],[-s/2,0,len/2]], color:PALETTE[0]});
-  faces.push({pts:[[-s/2,0,-len/2],[-s/2,0,len/2],[-s/2-s,0,len/2],[-s/2-s,0,-len/2]].map(p=>rotAroundAxis(p,[-s/2,0,-len/2],[0,0,1],foldSide)), color:PALETTE[1]});
-  faces.push({pts:[[s/2,0,-len/2],[s/2,0,len/2],[s/2+s,0,len/2],[s/2+s,0,-len/2]].map(p=>rotAroundAxis(p,[s/2,0,-len/2],[0,0,-1],foldSide)), color:PALETTE[2]});
-  faces.push({pts:[[-s/2,0,-len/2],[s/2,0,-len/2],[0,0,-len/2-hTri]].map(p=>rotAroundAxis(p,[-s/2,0,-len/2],[-1,0,0],foldCap)), color:PALETTE[3]});
-  faces.push({pts:[[-s/2,0,len/2],[s/2,0,len/2],[0,0,len/2+hTri]].map(p=>rotAroundAxis(p,[-s/2,0,len/2],[1,0,0],foldCap)), color:PALETTE[4]});
+  faces.push({pts:[[-s/2,0,-len/2],[-s/2,0,len/2],[-s/2-s,0,len/2],[-s/2-s,0,-len/2]].map(p => rotAroundAxis(p,[-s/2,0,-len/2],[0,0,1],foldSide)), color:PALETTE[1]});
+  faces.push({pts:[[s/2,0,-len/2],[s/2,0,len/2],[s/2+s,0,len/2],[s/2+s,0,-len/2]].map(p => rotAroundAxis(p,[s/2,0,-len/2],[0,0,-1],foldSide)), color:PALETTE[2]});
+  faces.push({pts:[[-s/2,0,-len/2],[s/2,0,-len/2],[0,0,-len/2-hTri]].map(p => rotAroundAxis(p,[-s/2,0,-len/2],[-1,0,0],foldCap)), color:PALETTE[3]});
+  faces.push({pts:[[-s/2,0,len/2],[s/2,0,len/2],[0,0,len/2+hTri]].map(p => rotAroundAxis(p,[-s/2,0,len/2],[1,0,0],foldCap)), color:PALETTE[4]});
  }
  return faces;
 }
 
 function drawNet3D(){
+ if(!netCanvas || !nCtx || !netStage) return;
  const {w:W, h:H, dpr} = syncCanvasSize(netCanvas, netStage);
- nCtx.setTransform(dpr,0,0,dpr,0,0);
- nCtx.clearRect(0,0,W,H);
+ nCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+ nCtx.clearRect(0, 0, W, H);
 
- const type = netSolidSel.value;
- const t = Number(foldSlider.value) / 100;
- foldPercent.textContent = `${Math.round(t*100)}%`;
+ const type = netSolidSel ? netSolidSel.value : "cube";
+ const t = (foldSlider ? Number(foldSlider.value) : 35) / 100;
+ if(foldPercent) foldPercent.textContent = `${Math.round(t*100)}%`;
 
- const info = NET_EULER[type];
- netEulerEl.innerHTML = `<span class="pill">Faces: ${info.F}</span><span class="pill">Vertices: ${info.V}</span><span class="pill">Edges: ${info.E}</span><span>${info.F} + ${info.V} − ${info.E} = 2 ✓</span>`;
+ const info = NET_EULER[type] || NET_EULER.cube;
+ if(netEulerEl){
+  netEulerEl.innerHTML = `<span class="pill">Faces: ${info.F}</span><span class="pill">Vertices: ${info.V}</span><span class="pill">Edges: ${info.E}</span><span>${info.F} + ${info.V} − ${info.E} = 2 ✓</span>`;
+ }
 
  const flatFaces = buildNetFaces(type, 0);
  let maxR = 0.001;
- flatFaces.forEach(f=>f.pts.forEach(p=>{const r = Math.hypot(p[0],p[1],p[2]); if(r>maxR) maxR=r;}));
- const scale = (Math.min(W,H) * 0.42) / maxR;
+ flatFaces.forEach(f => f.pts.forEach(p => {const r = Math.hypot(p[0], p[1], p[2]); if(r > maxR) maxR = r;}));
+ const scale = (Math.min(W, H) * 0.42) / maxR;
 
  const faces = buildNetFaces(type, t);
  const cx = W/2, cy = H/2 + 8;
 
- const renderList = faces.map(f=>{
+ const renderList = faces.map(f => {
   const rPts = f.pts.map(rotCam);
-  const zAvg = rPts.reduce((a,p)=>a+p[2],0)/rPts.length;
-  const n = vNorm(vCross(vSub(rPts[1],rPts[0]), vSub(rPts[2],rPts[0])));
+  const zAvg = rPts.reduce((a, p) => a + p[2], 0) / rPts.length;
+  const n = vNorm(vCross(vSub(rPts[1], rPts[0]), vSub(rPts[2], rPts[0])));
   const light = 0.68 + 0.32 * Math.abs(vDot(n, [0.3, -0.6, 0.7]));
-  return {pts:rPts, z:zAvg, color:netColorful?f.color:"#3b82f6", light};
- }).sort((a,b)=>a.z - b.z);
+  return {pts:rPts, z:zAvg, color:netColorful ? f.color : "#3b82f6", light};
+ }).sort((a, b) => a.z - b.z);
 
  nCtx.save();
  nCtx.globalAlpha = netSeeThrough ? 0.62 : 0.94;
- renderList.forEach(f=>{
+ renderList.forEach(f => {
   nCtx.beginPath();
-  f.pts.forEach((p,i)=>{
-   const sx = cx + p[0] * scale, sy = cy - p[1] * scale;
-   i ? nCtx.lineTo(sx, sy) : nCtx.moveTo(sx, sy);
+  f.pts.forEach((p, i) => {
+   const sx = cx + p[0]*scale, sy = cy - p[1]*scale;
+   if(i === 0) nCtx.moveTo(sx, sy); else nCtx.lineTo(sx, sy);
   });
   nCtx.closePath();
   nCtx.fillStyle = shadeColor(f.color, f.light);
@@ -612,35 +664,53 @@ function drawNet3D(){
  nCtx.restore();
 }
 
-function setNetFold(val){stopNetPlay(); foldSlider.value = val; drawNet3D();}
-function resetNetView(){nrx=0.65; nry=-0.58; drawNet3D();}
-function toggleNetColorMode(){netColorful=!netColorful; netColorModeBtn.classList.toggle("active",netColorful); drawNet3D();}
-function toggleNetAlpha(){netSeeThrough=!netSeeThrough; netAlphaBtn.classList.toggle("active",netSeeThrough); drawNet3D();}
-function stopNetPlay(){netPlaying=false; netPlayBtn.textContent="▶ Play Fold"; if(netAnimId) cancelAnimationFrame(netAnimId);}
+function stopNetPlay(){
+ netPlaying = false;
+ if(netPlayBtn) netPlayBtn.textContent = "▶ Play Fold";
+ if(netAnimId) cancelAnimationFrame(netAnimId);
+ netAnimId = null;
+}
+function setNetFold(val){stopNetPlay(); if(foldSlider) foldSlider.value = val; drawNet3D();}
+function resetNetView(){nrx = 0.65; nry = -0.58; drawNet3D();}
+function toggleNetColorMode(){netColorful = !netColorful; if(netColorModeBtn) netColorModeBtn.classList.toggle("active", netColorful); drawNet3D();}
+function toggleNetAlpha(){netSeeThrough = !netSeeThrough; if(netAlphaBtn) netAlphaBtn.classList.toggle("active", netSeeThrough); drawNet3D();}
 function stepNetPlay(){
- if(!netPlaying) return;
+ if(!netPlaying || !foldSlider) return;
  let v = Number(foldSlider.value) + netDir * 0.9;
- if(v>=100){v=100; netDir=-1;} else if(v<=0){v=0; netDir=1;}
+ if(v >= 100){v = 100; netDir = -1;} else if(v <= 0){v = 0; netDir = 1;}
  foldSlider.value = v;
  drawNet3D();
  netAnimId = requestAnimationFrame(stepNetPlay);
 }
 function toggleNetPlay(){
- if(netPlaying){stopNetPlay();} else{netPlaying=true; netPlayBtn.textContent="⏸ Pause"; stepNetPlay();}
+ if(netPlaying){stopNetPlay();} else{netPlaying = true; if(netPlayBtn) netPlayBtn.textContent = "⏸ Pause"; stepNetPlay();}
 }
+window.setNetFold = setNetFold;
+window.resetNetView = resetNetView;
+window.toggleNetColorMode = toggleNetColorMode;
+window.toggleNetAlpha = toggleNetAlpha;
+window.toggleNetPlay = toggleNetPlay;
 
-netStage.addEventListener("pointerdown",e=>{nDrag=true;npx=e.clientX;npy=e.clientY;netStage.setPointerCapture(e.pointerId)});
-netStage.addEventListener("pointerup",()=>nDrag=false);
-netStage.addEventListener("pointercancel",()=>nDrag=false);
-netStage.addEventListener("pointermove",e=>{if(!nDrag)return; nry+=(e.clientX-npx)*0.01; nrx+=(e.clientY-npy)*0.01; npx=e.clientX; npy=e.clientY; drawNet3D();});
-netSolidSel.addEventListener("change",drawNet3D);
-foldSlider.addEventListener("input",()=>{stopNetPlay(); drawNet3D();});
+if(netStage){
+ netStage.addEventListener("pointerdown", e => {nDrag = true; npx = e.clientX; npy = e.clientY; netStage.setPointerCapture(e.pointerId);});
+ netStage.addEventListener("pointerup", () => {nDrag = false;});
+ netStage.addEventListener("pointercancel", () => {nDrag = false;});
+ netStage.addEventListener("pointermove", e => {
+  if(!nDrag) return;
+  nry += (e.clientX - npx)*0.01;
+  nrx += (e.clientY - npy)*0.01;
+  npx = e.clientX; npy = e.clientY;
+  drawNet3D();
+ });
+}
+if(netSolidSel) netSolidSel.addEventListener("change", drawNet3D);
+if(foldSlider) foldSlider.addEventListener("input", () => {stopNetPlay(); drawNet3D();});
 
 // ======================================================
-// SECTION 05: Light Source & Shadow Play
+// SECTION 05: Light Source & Shadow Play (True 3D)
 // ======================================================
 const shadowCanvas = document.getElementById("shadowCanvas");
-const sCtx = shadowCanvas.getContext("2d");
+const sCtx = shadowCanvas ? shadowCanvas.getContext("2d") : null;
 const shadowWrap = document.getElementById("shadowWrap");
 const shadowShapeSel = document.getElementById("shadowShape");
 const lightAngleInput = document.getElementById("lightAngle");
@@ -650,6 +720,7 @@ const showRaysInput = document.getElementById("showRays");
 const shadowFactEl = document.getElementById("shadowFact");
 
 let lightMode = "side";
+let sRx = 0.42, sRy = -0.52, sDrag = false, spx = 0, spy = 0;
 
 const SHADOW_INFO = {
  cone:{top:"Circle",front:"Triangle",side:"Triangle",fact:"A cone casts a circular shadow when lit from above, but a triangular shadow when lit from the front or side."},
@@ -661,165 +732,328 @@ const SHADOW_INFO = {
  triangularPrism:{top:"Rectangle",front:"Triangle",side:"Rectangle",fact:"A triangular prism casts a triangular shadow end-on and rectangular shadows along its sides."}
 };
 
+function resetShadowView(){sRx = 0.42; sRy = -0.52; drawShadowLab();}
+window.resetShadowView = resetShadowView;
+
 function setLightMode(mode){
  lightMode = mode;
- ["top","front","side","custom"].forEach(m=>{
+ ["top","front","side","custom"].forEach(m => {
   const btn = document.getElementById("btn"+m[0].toUpperCase()+m.slice(1)+"Light");
-  if(btn) btn.classList.toggle("active", m===mode);
+  if(btn) btn.classList.toggle("active", m === mode);
  });
- if(mode==="top") lightAngleInput.value = 0;
- else if(mode==="front") lightAngleInput.value = -35;
- else if(mode==="side") lightAngleInput.value = 0;
+ if(lightAngleInput){
+  if(mode === "top" || mode === "side") lightAngleInput.value = 0;
+  else if(mode === "front") lightAngleInput.value = -35;
+ }
  drawShadowLab();
+}
+window.setLightMode = setLightMode;
+
+function rotShadowCam(p){
+ const [x, y, z] = p;
+ const x1 = x*Math.cos(sRy) + z*Math.sin(sRy);
+ const z1 = -x*Math.sin(sRy) + z*Math.cos(sRy);
+ const y2 = y*Math.cos(sRx) - z1*Math.sin(sRx);
+ const z2 = y*Math.sin(sRx) + z1*Math.cos(sRx);
+ return [x1, y2, z2];
+}
+
+function projShadow(p, W, H, scale){
+ const r = rotShadowCam(p);
+ const fov = 7.2;
+ const denom = Math.max(1.5, fov + r[2]);
+ const persp = fov / denom;
+ return {x: W/2 + r[0]*scale*persp, y: H/2 - r[1]*scale*persp, z: r[2]};
+}
+
+function buildShadowSolid(type){
+ const faces = [];
+ const ring = (y, rad, n=28) => Array.from({length:n}, (_, i) => [rad*Math.cos(i*2*Math.PI/n), y, rad*Math.sin(i*2*Math.PI/n)]);
+
+ if(type === "cube" || type === "cuboid"){
+  const x = type === "cube" ? 0.68 : 0.92;
+  const y = type === "cube" ? 0.68 : 0.56;
+  const z = type === "cube" ? 0.68 : 0.52;
+  const v = [[-x,-y,-z],[x,-y,-z],[x,y,-z],[-x,y,-z],[-x,-y,z],[x,-y,z],[x,y,z],[-x,y,z]];
+  [[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]].forEach(f => faces.push(f.map(j => v[j])));
+ } else if(type === "squarePyramid"){
+  const s = 0.72, h = 0.85;
+  const v = [[-s,-0.6,-s],[s,-0.6,-s],[s,-0.6,s],[-s,-0.6,s],[0,h,0]];
+  [[0,1,4],[1,2,4],[2,3,4],[3,0,4],[0,3,2,1]].forEach(f => faces.push(f.map(j => v[j])));
+ } else if(type === "triangularPrism"){
+  const s = 0.74, l = 0.88, h = 0.72;
+  const v = [[-s,-0.55,-l],[s,-0.55,-l],[0,h,-l],[-s,-0.55,l],[s,-0.55,l],[0,h,l]];
+  [[0,1,2],[3,5,4],[0,3,4,1],[1,4,5,2],[2,5,3,0]].forEach(f => faces.push(f.map(j => v[j])));
+ } else if(type === "cylinder"){
+  const n = 28, top = ring(0.7, 0.62, n), bot = ring(-0.7, 0.62, n);
+  for(let i=0;i<n;i++) faces.push([bot[i], bot[(i+1)%n], top[(i+1)%n], top[i]]);
+  faces.push(top); faces.push(bot);
+ } else if(type === "cone"){
+  const n = 28, bot = ring(-0.68, 0.68, n), apex = [0, 0.88, 0];
+  for(let i=0;i<n;i++) faces.push([bot[i], bot[(i+1)%n], apex]);
+  faces.push(bot);
+ } else {
+  const lat = 10, lon = 18, r = 0.68;
+  for(let i=0;i<lat;i++){
+   const t1 = -Math.PI/2 + i*Math.PI/lat;
+   const t2 = -Math.PI/2 + (i+1)*Math.PI/lat;
+   for(let j=0;j<lon;j++){
+    const p1 = j*2*Math.PI/lon, p2 = (j+1)*2*Math.PI/lon;
+    faces.push([
+     [r*Math.cos(t1)*Math.cos(p1), r*Math.sin(t1), r*Math.cos(t1)*Math.sin(p1)],
+     [r*Math.cos(t1)*Math.cos(p2), r*Math.sin(t1), r*Math.cos(t1)*Math.sin(p2)],
+     [r*Math.cos(t2)*Math.cos(p2), r*Math.sin(t2), r*Math.cos(t2)*Math.sin(p2)],
+     [r*Math.cos(t2)*Math.cos(p1), r*Math.sin(t2), r*Math.cos(t2)*Math.sin(p1)]
+    ]);
+   }
+  }
+ }
+ return faces;
+}
+
+function getShadowLightPos(){
+ const angleRad = (lightAngleInput ? Number(lightAngleInput.value) : 0) * Math.PI / 180;
+ if(lightMode === "top") return [Math.sin(angleRad)*1.4, 2.75, 0.15];
+ if(lightMode === "front") return [Math.sin(angleRad)*1.2, 0.72, 2.7];
+ if(lightMode === "side") return [-2.65, 0.75 + Math.sin(angleRad)*0.9, 0.25];
+ return [-2.4*Math.cos(angleRad), 1.35 + Math.sin(angleRad)*1.1, 2.1*Math.sin(angleRad)];
+}
+
+function intersectPlane(origin, dir, planePoint, planeNormal){
+ const denom = vDot(dir, planeNormal);
+ if(Math.abs(denom) < 1e-4) return null;
+ const t = vDot(vSub(planePoint, origin), planeNormal) / denom;
+ if(!Number.isFinite(t) || t <= 0) return null;
+ return vAdd(origin, [dir[0]*t, dir[1]*t, dir[2]*t]);
 }
 
 function drawMiniProjection(canvasId, shape, view){
  const c = document.getElementById(canvasId);
+ if(!c) return;
  const ctx = c.getContext("2d");
- ctx.clearRect(0,0,c.width,c.height);
+ ctx.clearRect(0, 0, c.width, c.height);
  ctx.fillStyle = "#334155";
  ctx.strokeStyle = "#0f172a";
  ctx.lineWidth = 2;
  const cx = c.width/2, cy = c.height/2;
 
- const isCircle = (shape==="sphere") || (view==="top" && (shape==="cone"||shape==="cylinder"));
- const isTriangle = (shape==="cone" && view!=="top") || (shape==="squarePyramid" && view!=="top") || (shape==="triangularPrism" && view==="front");
+ const isCircle = (shape === "sphere") || (view === "top" && (shape === "cone" || shape === "cylinder"));
+ const isTriangle = (shape === "cone" && view !== "top") || (shape === "squarePyramid" && view !== "top") || (shape === "triangularPrism" && view === "front");
 
  if(isCircle){
-  ctx.beginPath(); ctx.arc(cx,cy,26,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, 26, 0, Math.PI*2); ctx.fill(); ctx.stroke();
  } else if(isTriangle){
-  ctx.beginPath(); ctx.moveTo(cx,cy-28); ctx.lineTo(cx+30,cy+26); ctx.lineTo(cx-30,cy+26); ctx.closePath(); ctx.fill(); ctx.stroke();
- } else if(shape==="cube" || (view==="top" && shape==="squarePyramid")){
-  ctx.fillRect(cx-24,cy-24,48,48); ctx.strokeRect(cx-24,cy-24,48,48);
+  ctx.beginPath(); ctx.moveTo(cx, cy-28); ctx.lineTo(cx+30, cy+26); ctx.lineTo(cx-30, cy+26); ctx.closePath(); ctx.fill(); ctx.stroke();
+ } else if(shape === "cube" || (view === "top" && shape === "squarePyramid")){
+  ctx.fillRect(cx-24, cy-24, 48, 48); ctx.strokeRect(cx-24, cy-24, 48, 48);
  } else {
-  const w = (shape==="cuboid" && view==="side") ? 28 : 58;
-  const h = (shape==="cuboid" && view==="side") ? 48 : 34;
-  ctx.fillRect(cx-w/2,cy-h/2,w,h); ctx.strokeRect(cx-w/2,cy-h/2,w,h);
+  const w = (shape === "cuboid" && view === "side") ? 28 : 58;
+  const h = (shape === "cuboid" && view === "side") ? 48 : 34;
+  ctx.fillRect(cx-w/2, cy-h/2, w, h); ctx.strokeRect(cx-w/2, cy-h/2, w, h);
  }
-}
-
-function drawShapeSilhouette(ctx, shape, cx, cy, scale, fill, stroke){
- ctx.beginPath();
- if(shape==="sphere"){
-  ctx.arc(cx,cy,scale*0.75,0,Math.PI*2);
- } else if(shape==="cone" || shape==="squarePyramid"){
-  ctx.moveTo(cx,cy-scale*0.95);
-  ctx.lineTo(cx+scale*0.85,cy+scale*0.72);
-  ctx.lineTo(cx-scale*0.85,cy+scale*0.72);
-  ctx.closePath();
- } else if(shape==="triangularPrism"){
-  ctx.moveTo(cx-scale*0.8,cy+scale*0.65);
-  ctx.lineTo(cx,cy-scale*0.85);
-  ctx.lineTo(cx+scale*0.8,cy+scale*0.65);
-  ctx.closePath();
- } else if(shape==="cylinder"){
-  ctx.roundRect(cx-scale*0.65,cy-scale*0.75,scale*1.3,scale*1.5,14);
- } else {
-  const w = shape==="cuboid" ? scale*1.45 : scale*1.15;
-  const h = shape==="cuboid" ? scale*0.95 : scale*1.15;
-  ctx.rect(cx-w/2,cy-h/2,w,h);
- }
- ctx.fillStyle = fill;
- ctx.fill();
- if(stroke){ctx.strokeStyle=stroke; ctx.lineWidth=2; ctx.stroke();}
 }
 
 function drawShadowLab(){
+ if(!shadowCanvas || !sCtx || !shadowWrap) return;
  const {w:W, h:H, dpr} = syncCanvasSize(shadowCanvas, shadowWrap);
- sCtx.setTransform(dpr,0,0,dpr,0,0);
- sCtx.clearRect(0,0,W,H);
+ sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+ sCtx.clearRect(0, 0, W, H);
 
- const shape = shadowShapeSel.value;
- const intensity = Number(torchIntensityInput.value)/100;
- const darkness = Number(shadowDarknessInput.value)/100;
- const angleDeg = Number(lightAngleInput.value);
- const angleRad = (angleDeg * Math.PI) / 180;
+ const shape = shadowShapeSel ? shadowShapeSel.value : "cone";
+ const intensity = (torchIntensityInput ? Number(torchIntensityInput.value) : 82) / 100;
+ const darkness = (shadowDarknessInput ? Number(shadowDarknessInput.value) : 72) / 100;
+ const scale = Math.min(W, H) * 0.255;
 
- // Background glow based on torch intensity
- const bgGrad = sCtx.createRadialGradient(W*0.5,H*0.5,20,W*0.5,H*0.5,Math.max(W,H)*0.7);
- bgGrad.addColorStop(0,`rgba(59,130,246,${0.18 + intensity*0.2})`);
- bgGrad.addColorStop(1,"#0f172a");
+ const lightPos = getShadowLightPos();
+ const lightDirToObj = vNorm(vSub([0,0,0], lightPos));
+
+ const bgGrad = sCtx.createRadialGradient(W*0.5, H*0.48, 20, W*0.5, H*0.5, Math.max(W, H)*0.72);
+ bgGrad.addColorStop(0, `rgba(59,130,246,${0.16 + intensity*0.2})`);
+ bgGrad.addColorStop(1, "#0f172a");
  sCtx.fillStyle = bgGrad;
- sCtx.fillRect(0,0,W,H);
+ sCtx.fillRect(0, 0, W, H);
 
- // Projection screen on the right
- const screenX = W*0.72, screenY = H*0.16, screenW = W*0.2, screenH = H*0.68;
- sCtx.fillStyle = "rgba(226,232,240,0.92)";
+ const floorY = -0.95, fSize = 2.05;
+ const fCorners = [[-fSize,floorY,-fSize],[fSize,floorY,-fSize],[fSize,floorY,fSize],[-fSize,floorY,fSize]].map(p => projShadow(p, W, H, scale));
+ sCtx.beginPath();
+ fCorners.forEach((p, i) => i ? sCtx.lineTo(p.x, p.y) : sCtx.moveTo(p.x, p.y));
+ sCtx.closePath();
+ sCtx.fillStyle = "rgba(30,41,59,0.78)";
+ sCtx.fill();
+ sCtx.strokeStyle = "rgba(148,163,184,0.45)";
+ sCtx.lineWidth = 1.5;
+ sCtx.stroke();
+
+ sCtx.strokeStyle = "rgba(148,163,184,0.18)";
+ sCtx.lineWidth = 1;
+ for(let g=-1.5; g<=1.5; g+=0.5){
+  const a1 = projShadow([g,floorY,-fSize], W, H, scale), b1 = projShadow([g,floorY,fSize], W, H, scale);
+  sCtx.beginPath(); sCtx.moveTo(a1.x, a1.y); sCtx.lineTo(b1.x, b1.y); sCtx.stroke();
+  const a2 = projShadow([-fSize,floorY,g], W, H, scale), b2 = projShadow([fSize,floorY,g], W, H, scale);
+  sCtx.beginPath(); sCtx.moveTo(a2.x, a2.y); sCtx.lineTo(b2.x, b2.y); sCtx.stroke();
+ }
+
+ let screenPt, screenNorm, screenQuad;
+ if(lightMode === "front"){
+  screenPt = [0, 0, -1.75]; screenNorm = [0, 0, 1];
+  screenQuad = [[-1.65,floorY,-1.75],[1.65,floorY,-1.75],[1.65,1.55,-1.75],[-1.65,1.55,-1.75]];
+ } else {
+  screenPt = [1.75, 0, 0]; screenNorm = [-1, 0, 0];
+  screenQuad = [[1.75,floorY,-1.65],[1.75,floorY,1.65],[1.75,1.55,1.65],[1.75,1.55,-1.65]];
+ }
+ const sQuadP = screenQuad.map(p => projShadow(p, W, H, scale));
+ sCtx.beginPath();
+ sQuadP.forEach((p, i) => i ? sCtx.lineTo(p.x, p.y) : sCtx.moveTo(p.x, p.y));
+ sCtx.closePath();
+ sCtx.fillStyle = "rgba(226,232,240,0.88)";
+ sCtx.fill();
  sCtx.strokeStyle = "#94a3b8";
  sCtx.lineWidth = 2;
- sCtx.fillRect(screenX, screenY, screenW, screenH);
- sCtx.strokeRect(screenX, screenY, screenW, screenH);
+ sCtx.stroke();
 
- // Light source position
- let lx = W*0.16, ly = H*0.5 + Math.tan(angleRad)*60;
- if(lightMode==="top"){lx = W*0.44; ly = H*0.14;}
- else if(lightMode==="front"){lx = W*0.22; ly = H*0.68;}
+ const faces = buildShadowSolid(shape);
+ const targetPt = (lightMode === "top") ? [0, floorY + 0.008, 0] : screenPt;
+ const targetNorm = (lightMode === "top") ? [0, 1, 0] : screenNorm;
 
- const objX = W*0.44, objY = H*0.54;
- const objScale = Math.min(W,H)*0.19;
-
- // Light rays
- if(showRaysInput.checked){
-  sCtx.save();
-  const rayGrad = sCtx.createLinearGradient(lx,ly,screenX,objY);
-  rayGrad.addColorStop(0,`rgba(253,224,71,${0.48*intensity})`);
-  rayGrad.addColorStop(1,"rgba(253,224,71,0.04)");
-  sCtx.fillStyle = rayGrad;
+ sCtx.save();
+ sCtx.fillStyle = `rgba(15,23,42,${darkness})`;
+ faces.forEach(f => {
+  const sPts = f.map(v => {
+   const hit = intersectPlane(lightPos, vNorm(vSub(v, lightPos)), targetPt, targetNorm);
+   if(!hit) return null;
+   const cx = Math.max(-1.9, Math.min(1.9, hit[0]));
+   const cy = Math.max(floorY + 0.008, Math.min(1.48, hit[1]));
+   const cz = Math.max(-1.9, Math.min(1.9, hit[2]));
+   return projShadow([cx, cy, cz], W, H, scale);
+  });
+  if(sPts.some(p => !p)) return;
   sCtx.beginPath();
-  sCtx.moveTo(lx,ly);
-  sCtx.lineTo(objX, objY - objScale*0.8);
-  sCtx.lineTo(screenX+screenW*0.5, screenY+20);
-  sCtx.lineTo(screenX+screenW*0.5, screenY+screenH-20);
-  sCtx.lineTo(objX, objY + objScale*0.8);
+  sPts.forEach((p, i) => i ? sCtx.lineTo(p.x, p.y) : sCtx.moveTo(p.x, p.y));
   sCtx.closePath();
   sCtx.fill();
+ });
+ sCtx.restore();
+
+ const lProj = projShadow(lightPos, W, H, scale);
+ const oProj = projShadow([0,0,0], W, H, scale);
+ if(showRaysInput && showRaysInput.checked){
+  sCtx.save();
+  const rayGrad = sCtx.createRadialGradient(lProj.x, lProj.y, 4, oProj.x, oProj.y, Math.min(W, H)*0.72);
+  rayGrad.addColorStop(0, `rgba(253,224,71,${0.48*intensity})`);
+  rayGrad.addColorStop(1, "rgba(253,224,71,0.02)");
+  sCtx.strokeStyle = rayGrad;
+  sCtx.lineWidth = 1.6;
+  const targets = [[0,0.65,0],[0,-0.65,0],[0.6,0,0],[-0.6,0,0],[0,0,0.6],[0,0,-0.6]];
+  targets.forEach(tp => {
+   const hit = intersectPlane(lightPos, vNorm(vSub(tp, lightPos)), targetPt, targetNorm) || tp;
+   const hp = projShadow(hit, W, H, scale);
+   sCtx.beginPath(); sCtx.moveTo(lProj.x, lProj.y); sCtx.lineTo(hp.x, hp.y); sCtx.stroke();
+  });
   sCtx.restore();
  }
 
- // Shadow on screen
- const shadowShape = (lightMode==="top") ? ((shape==="cube"||shape==="squarePyramid")?"cube":(shape==="cuboid"?"cuboid":"sphere")) : shape;
- drawShapeSilhouette(sCtx, shadowShape, screenX + screenW*0.5, objY, objScale*0.82, `rgba(15,23,42,${darkness})`, null);
+ if(shape === "sphere"){
+  const center = projShadow([0,0,0], W, H, scale);
+  const rad = scale * 0.68 * (7.2 / Math.max(1.5, 7.2 + center.z));
+  const lOff = vNorm(rotShadowCam(vNorm(lightPos)));
+  const g = sCtx.createRadialGradient(
+   center.x + lOff[0]*rad*0.38,
+   center.y - lOff[1]*rad*0.38,
+   rad*0.08,
+   center.x, center.y, rad*1.08
+  );
+  g.addColorStop(0, "#eff6ff");
+  g.addColorStop(0.35, shadeColor("#3b82f6", 0.75 + intensity*0.45));
+  g.addColorStop(1, "#1e3a8a");
+  sCtx.beginPath(); sCtx.arc(center.x, center.y, rad, 0, Math.PI*2);
+  sCtx.fillStyle = g; sCtx.fill();
+  sCtx.strokeStyle = "#93c5fd"; sCtx.lineWidth = 1.8; sCtx.stroke();
+  sCtx.beginPath(); sCtx.ellipse(center.x, center.y, rad, rad*0.28, 0, 0, Math.PI*2);
+  sCtx.strokeStyle = "rgba(255,255,255,0.45)"; sCtx.setLineDash([5,4]); sCtx.stroke(); sCtx.setLineDash([]);
+ } else {
+  const rendered = faces.map(f => {
+   const camPts = f.map(rotShadowCam);
+   const zAvg = camPts.reduce((a, p) => a + p[2], 0) / camPts.length;
+   const n = vNorm(vCross(vSub(f[1], f[0]), vSub(f[2], f[0])));
+   const diff = Math.abs(vDot(n, [-lightDirToObj[0], -lightDirToObj[1], -lightDirToObj[2]]));
+   const shade = 0.42 + diff * (0.58 + intensity*0.28);
+   return {sPts: f.map(p => projShadow(p, W, H, scale)), zAvg, shade};
+  }).sort((a, b) => b.zAvg - a.zAvg);
 
- // 3D Solid in center
- drawShapeSilhouette(sCtx, shape, objX, objY, objScale, "#60a5fa", "#1d4ed8");
+  sCtx.lineJoin = "round";
+  rendered.forEach(f => {
+   sCtx.beginPath();
+   f.sPts.forEach((p, i) => i ? sCtx.lineTo(p.x, p.y) : sCtx.moveTo(p.x, p.y));
+   sCtx.closePath();
+   sCtx.fillStyle = shadeColor("#60a5fa", f.shade);
+   sCtx.fill();
+   sCtx.strokeStyle = "#1e3a8a";
+   sCtx.lineWidth = 1.4;
+   sCtx.stroke();
+  });
+ }
 
- // Torch bulb indicator
- sCtx.beginPath();
- sCtx.arc(lx,ly,16,0,Math.PI*2);
- sCtx.fillStyle = "#facc15";
- sCtx.fill();
- sCtx.strokeStyle = "#fef08a";
- sCtx.lineWidth = 4;
- sCtx.stroke();
+ const glow = sCtx.createRadialGradient(lProj.x, lProj.y, 4, lProj.x, lProj.y, 34*intensity + 12);
+ glow.addColorStop(0, "rgba(254,240,138,0.95)");
+ glow.addColorStop(0.5, "rgba(250,204,21,0.45)");
+ glow.addColorStop(1, "rgba(250,204,21,0)");
+ sCtx.fillStyle = glow;
+ sCtx.beginPath(); sCtx.arc(lProj.x, lProj.y, 34*intensity + 12, 0, Math.PI*2); sCtx.fill();
 
+ sCtx.beginPath(); sCtx.arc(lProj.x, lProj.y, 11, 0, Math.PI*2);
+ sCtx.fillStyle = "#fde047"; sCtx.fill();
+ sCtx.strokeStyle = "#fef9c3"; sCtx.lineWidth = 3; sCtx.stroke();
+
+ const info = SHADOW_INFO[shape] || SHADOW_INFO.cone;
+ const activeViewKey = lightMode === "top" ? "top" : lightMode === "front" ? "front" : "side";
  sCtx.fillStyle = "#f8fafc";
- sCtx.font = "bold 13px Arial";
- sCtx.fillText(`Shadow: ${SHADOW_INFO[shape][lightMode==="top"?"top":lightMode==="front"?"front":"side"]}`, screenX + 8, screenY + screenH + 22);
+ sCtx.font = "bold 12px Arial";
+ sCtx.fillText(`Drag to orbit 3D · Shadow: ${info[activeViewKey]}`, 12, H - 12);
 
- // Update comparison cards
- const info = SHADOW_INFO[shape];
- document.getElementById("lblTop").textContent = info.top;
- document.getElementById("lblFront").textContent = info.front;
- document.getElementById("lblSide").textContent = info.side;
- document.getElementById("cardTop").classList.toggle("active", lightMode==="top");
- document.getElementById("cardFront").classList.toggle("active", lightMode==="front");
- document.getElementById("cardSide").classList.toggle("active", lightMode==="side"||lightMode==="custom");
- shadowFactEl.innerHTML = `<strong>💡 Key Geometry Fact:</strong> ${info.fact}`;
+ const lblTop = document.getElementById("lblTop");
+ const lblFront = document.getElementById("lblFront");
+ const lblSide = document.getElementById("lblSide");
+ if(lblTop) lblTop.textContent = info.top;
+ if(lblFront) lblFront.textContent = info.front;
+ if(lblSide) lblSide.textContent = info.side;
+
+ const cardTop = document.getElementById("cardTop");
+ const cardFront = document.getElementById("cardFront");
+ const cardSide = document.getElementById("cardSide");
+ if(cardTop) cardTop.classList.toggle("active", lightMode === "top");
+ if(cardFront) cardFront.classList.toggle("active", lightMode === "front");
+ if(cardSide) cardSide.classList.toggle("active", lightMode === "side" || lightMode === "custom");
+ if(shadowFactEl) shadowFactEl.innerHTML = `<strong>💡 Key Geometry Fact:</strong> ${info.fact}`;
+
  drawMiniProjection("projTop", shape, "top");
  drawMiniProjection("projFront", shape, "front");
  drawMiniProjection("projSide", shape, "side");
 }
 
-[shadowShapeSel,lightAngleInput,torchIntensityInput,shadowDarknessInput,showRaysInput].forEach(el=>el.addEventListener("input",drawShadowLab));
+if(shadowWrap){
+ shadowWrap.addEventListener("pointerdown", e => {sDrag = true; spx = e.clientX; spy = e.clientY; shadowWrap.setPointerCapture(e.pointerId);});
+ shadowWrap.addEventListener("pointerup", () => {sDrag = false;});
+ shadowWrap.addEventListener("pointercancel", () => {sDrag = false;});
+ shadowWrap.addEventListener("pointermove", e => {
+  if(!sDrag) return;
+  sRy += (e.clientX - spx)*0.01;
+  sRx += (e.clientY - spy)*0.01;
+  spx = e.clientX; spy = e.clientY;
+  drawShadowLab();
+ });
+}
+[shadowShapeSel, lightAngleInput, torchIntensityInput, shadowDarknessInput, showRaysInput].forEach(el => {
+ if(el) el.addEventListener("input", drawShadowLab);
+});
 
 // ======================================================
 // SECTION 06: Slicing & Cutting Solids (Cross-Sections)
 // ======================================================
 const sliceCanvas = document.getElementById("sliceCanvas");
-const slCtx = sliceCanvas.getContext("2d");
+const slCtx = sliceCanvas ? sliceCanvas.getContext("2d") : null;
 const sliceWrap = document.getElementById("sliceWrap");
 const crossCanvas = document.getElementById("crossCanvas");
-const crCtx = crossCanvas.getContext("2d");
+const crCtx = crossCanvas ? crossCanvas.getContext("2d") : null;
 const sliceShapeSel = document.getElementById("sliceShape");
 const slicePosInput = document.getElementById("slicePos");
 const slicePosLbl = document.getElementById("slicePosLbl");
@@ -830,6 +1064,7 @@ const sliceFactEl = document.getElementById("sliceFact");
 
 let cutDir = "horizontal";
 let slicePlaying = false, sliceDir = 1, sliceAnimId = null;
+let slRx = 0.42, slRy = -0.58, slDrag = false, slPx = 0, slPy = 0;
 
 const SLICE_FACTS = {
  cylinder:{h:"Circle",v:"Rectangle",fact:"Slicing a cylinder horizontally creates a Circle, while slicing it vertically creates a Rectangle."},
@@ -843,269 +1078,478 @@ const SLICE_FACTS = {
 
 function setCutDir(dir){
  cutDir = dir;
- document.getElementById("btnCutH").classList.toggle("active", dir==="horizontal");
- document.getElementById("btnCutV").classList.toggle("active", dir==="vertical");
+ const btnH = document.getElementById("btnCutH");
+ const btnV = document.getElementById("btnCutV");
+ if(btnH) btnH.classList.toggle("active", dir === "horizontal");
+ if(btnV) btnV.classList.toggle("active", dir === "vertical");
  drawSliceLab();
+}
+window.setCutDir = setCutDir;
+
+function stopSliceAnim(){
+ slicePlaying = false;
+ if(sliceAnimBtn) sliceAnimBtn.textContent = "▶ Animate Slice";
+ if(sliceAnimId) cancelAnimationFrame(sliceAnimId);
+ sliceAnimId = null;
 }
 function resetSlice(){
  stopSliceAnim();
- slicePosInput.value = 50;
- separateHalvesInput.checked = true;
+ if(slicePosInput) slicePosInput.value = 50;
+ if(separateHalvesInput) separateHalvesInput.checked = true;
  drawSliceLab();
 }
-function stopSliceAnim(){
- slicePlaying = false;
- sliceAnimBtn.textContent = "▶ Animate Slice";
- if(sliceAnimId) cancelAnimationFrame(sliceAnimId);
-}
+window.resetSlice = resetSlice;
+
+function resetSliceView(){slRx = 0.42; slRy = -0.58; drawSliceLab();}
+window.resetSliceView = resetSliceView;
+
 function stepSliceAnim(){
- if(!slicePlaying) return;
+ if(!slicePlaying || !slicePosInput) return;
  let v = Number(slicePosInput.value) + sliceDir * 1.1;
- if(v>=85){v=85; sliceDir=-1;} else if(v<=15){v=15; sliceDir=1;}
+ if(v >= 85){v = 85; sliceDir = -1;} else if(v <= 15){v = 15; sliceDir = 1;}
  slicePosInput.value = v;
  drawSliceLab();
  sliceAnimId = requestAnimationFrame(stepSliceAnim);
 }
 function toggleSliceAnim(){
- if(slicePlaying){stopSliceAnim();} else{slicePlaying=true; sliceAnimBtn.textContent="⏸ Pause"; stepSliceAnim();}
+ if(slicePlaying){stopSliceAnim();} else{slicePlaying = true; if(sliceAnimBtn) sliceAnimBtn.textContent = "⏸ Pause"; stepSliceAnim();}
+}
+window.toggleSliceAnim = toggleSliceAnim;
+
+function rotSliceCam(p){
+ const [x, y, z] = p;
+ const x1 = x*Math.cos(slRy) + z*Math.sin(slRy);
+ const z1 = -x*Math.sin(slRy) + z*Math.cos(slRy);
+ const y2 = y*Math.cos(slRx) - z1*Math.sin(slRx);
+ const z2 = y*Math.sin(slRx) + z1*Math.cos(slRx);
+ return [x1, y2, z2];
+}
+function projSlice(p, W, H, scale){
+ const r = rotSliceCam(p);
+ const fov = 7.0;
+ const denom = Math.max(1.5, fov + r[2]);
+ const persp = fov / denom;
+ return {x: W/2 + r[0]*scale*persp, y: H/2 - r[1]*scale*persp, z: r[2]};
+}
+
+// Sutherland-Hodgman 3D half-space clipping
+function clipPolyHalfSpace(poly, planePt, planeNormal){
+ const out = [];
+ if(!Array.isArray(poly) || !poly.length) return out;
+ const dist = p => vDot(vSub(p, planePt), planeNormal);
+ for(let i=0;i<poly.length;i++){
+  const a = poly[i], b = poly[(i+1)%poly.length];
+  const da = dist(a), db = dist(b);
+  const aIn = da >= -1e-6, bIn = db >= -1e-6;
+  const denom = da - db;
+  if(aIn && bIn){
+   out.push(b);
+  } else if(aIn && !bIn){
+   const t = Math.abs(denom) < 1e-7 ? 0 : da / denom;
+   out.push(vAdd(a, [(b[0]-a[0])*t, (b[1]-a[1])*t, (b[2]-a[2])*t]));
+  } else if(!aIn && bIn){
+   const t = Math.abs(denom) < 1e-7 ? 0 : da / denom;
+   out.push(vAdd(a, [(b[0]-a[0])*t, (b[1]-a[1])*t, (b[2]-a[2])*t]));
+   out.push(b);
+  }
+ }
+ return out;
+}
+
+function buildSliceSolidFaces(shape){
+ const faces = [];
+ const ring = (y, r, n=28) => Array.from({length:n}, (_, i) => [r*Math.cos(i*2*Math.PI/n), y, r*Math.sin(i*2*Math.PI/n)]);
+
+ if(shape === "cube" || shape === "cuboid"){
+  const x = shape === "cube" ? 0.82 : 1.08;
+  const y = shape === "cube" ? 0.82 : 0.66;
+  const z = shape === "cube" ? 0.82 : 0.64;
+  const v = [[-x,-y,-z],[x,-y,-z],[x,y,-z],[-x,y,-z],[-x,-y,z],[x,-y,z],[x,y,z],[-x,y,z]];
+  [[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]].forEach((f, i) => faces.push({pts:f.map(j => v[j]), shade:[0.72,0.95,0.82,0.65,0.58,1][i]}));
+ } else if(shape === "squarePyramid"){
+  const s = 0.88, h = 1.02;
+  const v = [[-s,-0.72,-s],[s,-0.72,-s],[s,-0.72,s],[-s,-0.72,s],[0,h,0]];
+  [[0,1,4],[1,2,4],[2,3,4],[3,0,4],[0,3,2,1]].forEach((f, i) => faces.push({pts:f.map(j => v[j]), shade:[0.92,0.72,0.58,0.82,0.5][i]}));
+ } else if(shape === "triangularPrism"){
+  const s = 0.84, l = 1.04, h = 0.86;
+  const v = [[-s,-0.68,-l],[s,-0.68,-l],[0,h,-l],[-s,-0.68,l],[s,-0.68,l],[0,h,l]];
+  [[0,1,2],[3,5,4],[0,3,4,1],[1,4,5,2],[2,5,3,0]].forEach((f, i) => faces.push({pts:f.map(j => v[j]), shade:[0.96,0.72,0.82,0.6,0.55][i]}));
+ } else if(shape === "cylinder"){
+  const n = 28, top = ring(0.84, 0.74, n), bot = ring(-0.84, 0.74, n);
+  for(let i=0;i<n;i++) faces.push({pts:[bot[i], bot[(i+1)%n], top[(i+1)%n], top[i]], shade:0.58 + 0.38*(i/n)});
+  faces.push({pts:top, shade:1.05});
+  faces.push({pts:bot, shade:0.5});
+ } else if(shape === "cone"){
+  const n = 28, bot = ring(-0.82, 0.82, n), apex = [0, 1.02, 0];
+  for(let i=0;i<n;i++) faces.push({pts:[bot[i], bot[(i+1)%n], apex], shade:0.55 + 0.42*(i/n)});
+  faces.push({pts:bot, shade:0.5});
+ } else {
+  const lat = 10, lon = 18, r = 0.84;
+  for(let i=0;i<lat;i++){
+   const t1 = -Math.PI/2 + i*Math.PI/lat;
+   const t2 = -Math.PI/2 + (i+1)*Math.PI/lat;
+   for(let j=0;j<lon;j++){
+    const p1 = j*2*Math.PI/lon, p2 = (j+1)*2*Math.PI/lon;
+    faces.push({
+     pts:[
+      [r*Math.cos(t1)*Math.cos(p1), r*Math.sin(t1), r*Math.cos(t1)*Math.sin(p1)],
+      [r*Math.cos(t1)*Math.cos(p2), r*Math.sin(t1), r*Math.cos(t1)*Math.sin(p2)],
+      [r*Math.cos(t2)*Math.cos(p2), r*Math.sin(t2), r*Math.cos(t2)*Math.sin(p2)],
+      [r*Math.cos(t2)*Math.cos(p1), r*Math.sin(t2), r*Math.cos(t2)*Math.sin(p1)]
+     ],
+     shade:0.65 + 0.35*Math.cos(t1)
+    });
+   }
+  }
+ }
+ return faces;
+}
+
+// 3D-shaded cross-section caps at the cut plane for both separated halves
+function buildSliceCapFaces(shape, dir, pos, cutCoord, sep){
+ const caps = [];
+ const u = (pos - 0.5) * 2;
+ const clamp = v => Math.max(0.08, Math.min(1, v));
+ const pushCap = (pts, offset) => {
+  if(pts.length >= 3) caps.push({pts: pts.map(p => vAdd(p, offset)), shade: 1.15});
+ };
+ const offA = dir === "horizontal" ? [0, sep, 0] : [sep, 0, 0];
+ const offB = dir === "horizontal" ? [0, -sep, 0] : [-sep, 0, 0];
+
+ if(dir === "horizontal"){
+  let pts = [];
+  if(shape === "sphere"){
+   const r = Math.sqrt(Math.max(0.05, 1 - u*u)) * 0.84;
+   pts = Array.from({length:24}, (_, i) => [r*Math.cos(i*2*Math.PI/24), cutCoord, r*Math.sin(i*2*Math.PI/24)]);
+  } else if(shape === "cylinder"){
+   const r = 0.74;
+   pts = Array.from({length:24}, (_, i) => [r*Math.cos(i*2*Math.PI/24), cutCoord, r*Math.sin(i*2*Math.PI/24)]);
+  } else if(shape === "cone"){
+   const r = clamp(pos) * 0.82;
+   pts = Array.from({length:24}, (_, i) => [r*Math.cos(i*2*Math.PI/24), cutCoord, r*Math.sin(i*2*Math.PI/24)]);
+  } else if(shape === "cube"){
+   const s = 0.82;
+   pts = [[-s,cutCoord,-s],[s,cutCoord,-s],[s,cutCoord,s],[-s,cutCoord,s]];
+  } else if(shape === "cuboid"){
+   pts = [[-1.08,cutCoord,-0.64],[1.08,cutCoord,-0.64],[1.08,cutCoord,0.64],[-1.08,cutCoord,0.64]];
+  } else if(shape === "squarePyramid"){
+   const s = clamp(pos) * 0.88;
+   pts = [[-s,cutCoord,-s],[s,cutCoord,-s],[s,cutCoord,s],[-s,cutCoord,s]];
+  } else {
+   const w = Math.sqrt(Math.max(0.12, 1 - u*u)) * 0.84;
+   pts = [[-w,cutCoord,-1.04],[w,cutCoord,-1.04],[w,cutCoord,1.04],[-w,cutCoord,1.04]];
+  }
+  pushCap(pts, offA);
+  pushCap(pts, offB);
+ } else {
+  let pts = [];
+  if(shape === "sphere"){
+   const r = Math.sqrt(Math.max(0.05, 1 - u*u)) * 0.84;
+   pts = Array.from({length:24}, (_, i) => [cutCoord, r*Math.cos(i*2*Math.PI/24), r*Math.sin(i*2*Math.PI/24)]);
+  } else if(shape === "cylinder"){
+   const z = Math.sqrt(Math.max(0.08, 1 - u*u)) * 0.74;
+   pts = [[cutCoord,-0.84,-z],[cutCoord,-0.84,z],[cutCoord,0.84,z],[cutCoord,0.84,-z]];
+  } else if(shape === "cone" || shape === "squarePyramid"){
+   const w = Math.sqrt(Math.max(0.08, 1 - u*u)) * 0.82;
+   pts = [[cutCoord,-0.78,-w],[cutCoord,-0.78,w],[cutCoord,0.92,0]];
+  } else if(shape === "cube"){
+   pts = [[cutCoord,-0.82,-0.82],[cutCoord,-0.82,0.82],[cutCoord,0.82,0.82],[cutCoord,0.82,-0.82]];
+  } else if(shape === "cuboid"){
+   pts = [[cutCoord,-0.66,-0.64],[cutCoord,-0.66,0.64],[cutCoord,0.66,0.64],[cutCoord,0.66,-0.64]];
+  } else {
+   pts = [[cutCoord,-0.68,-0.84],[cutCoord,-0.68,0.84],[cutCoord,0.86,0]];
+  }
+  pushCap(pts, offA);
+  pushCap(pts, offB);
+ }
+ return caps;
+}
+
+function getCrossSectionPoints(shape, dir, pos){
+ const u = (pos - 0.5) * 2;
+ const clamp = v => Math.max(0.08, Math.min(1, v));
+ if(shape === "sphere") return {kind:"circle", r:Math.sqrt(Math.max(0.05, 1 - u*u))};
+ if(shape === "cube") return {kind:"rect", w:1, h:1};
+ if(shape === "cuboid") return dir === "horizontal" ? {kind:"rect", w:1.25, h:0.85} : {kind:"rect", w:0.85, h:1.1};
+ if(shape === "cylinder") return dir === "horizontal" ? {kind:"circle", r:0.92} : {kind:"rect", w:1.25, h:0.95};
+ if(shape === "cone") return dir === "horizontal" ? {kind:"circle", r:clamp(pos)*0.96} : {kind:"triangle", w:Math.sqrt(Math.max(0.08, 1 - u*u))*1.15, h:1.05};
+ if(shape === "squarePyramid") return dir === "horizontal" ? {kind:"rect", w:clamp(pos)*0.96, h:clamp(pos)*0.96} : {kind:"triangle", w:Math.sqrt(Math.max(0.08, 1 - u*u))*1.15, h:1.05};
+ return dir === "horizontal" ? {kind:"rect", w:Math.sqrt(Math.max(0.12, 1 - u*u))*1.25, h:0.88} : {kind:"triangle", w:1.12, h:1.0};
 }
 
 function drawSliceLab(){
+ if(!sliceCanvas || !slCtx || !sliceWrap) return;
  const {w:W, h:H, dpr} = syncCanvasSize(sliceCanvas, sliceWrap);
- slCtx.setTransform(dpr,0,0,dpr,0,0);
- slCtx.clearRect(0,0,W,H);
+ slCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+ slCtx.clearRect(0, 0, W, H);
 
- const shape = sliceShapeSel.value;
- const pos = Number(slicePosInput.value)/100;
- slicePosLbl.textContent = `${Math.round(pos*100)}%`;
- const sep = separateHalvesInput.checked ? 22 : 0;
-
- const cx = W*0.5, cy = H*0.52;
- const w = Math.min(W,H)*0.48, h = Math.min(W,H)*0.56;
+ const shape = sliceShapeSel ? sliceShapeSel.value : "cylinder";
+ const pos = (slicePosInput ? Number(slicePosInput.value) : 50) / 100;
+ if(slicePosLbl) slicePosLbl.textContent = `${Math.round(pos*100)}%`;
+ const sep = (separateHalvesInput && separateHalvesInput.checked) ? 0.34 : 0.0;
+ const scale = Math.min(W, H) * 0.31;
 
  slCtx.fillStyle = "#0f172a";
- slCtx.fillRect(0,0,W,H);
+ slCtx.fillRect(0, 0, W, H);
 
- // Subtle grid
- slCtx.strokeStyle = "rgba(148,163,184,0.16)";
+ const floorY = -1.18, gSize = 1.85;
+ slCtx.strokeStyle = "rgba(148,163,184,0.2)";
  slCtx.lineWidth = 1;
- for(let x=0;x<W;x+=32){slCtx.beginPath();slCtx.moveTo(x,0);slCtx.lineTo(x,H);slCtx.stroke();}
- for(let y=0;y<H;y+=32){slCtx.beginPath();slCtx.moveTo(0,y);slCtx.lineTo(W,y);slCtx.stroke();}
-
- if(cutDir==="horizontal"){
-  const cutY = (cy - h/2) + h*pos;
-  // Upper half
-  slCtx.fillStyle = "rgba(96,165,250,0.85)";
-  slCtx.strokeStyle = "#bfdbfe";
-  slCtx.lineWidth = 2;
-  slCtx.fillRect(cx - w/2, cy - h/2 - sep, w, (cutY - (cy - h/2)));
-  slCtx.strokeRect(cx - w/2, cy - h/2 - sep, w, (cutY - (cy - h/2)));
-  // Lower half
-  slCtx.fillRect(cx - w/2, cutY + sep, w, (cy + h/2) - cutY);
-  slCtx.strokeRect(cx - w/2, cutY + sep, w, (cy + h/2) - cutY);
-  // Glowing cutting plane
-  slCtx.fillStyle = "rgba(248,113,113,0.45)";
-  slCtx.strokeStyle = "#fb7185";
-  slCtx.fillRect(cx - w*0.65, cutY - 6, w*1.3, 12);
-  slCtx.strokeRect(cx - w*0.65, cutY - 6, w*1.3, 12);
- } else {
-  const cutX = (cx - w/2) + w*pos;
-  slCtx.fillStyle = "rgba(96,165,250,0.85)";
-  slCtx.strokeStyle = "#bfdbfe";
-  slCtx.lineWidth = 2;
-  slCtx.fillRect(cx - w/2 - sep, cy - h/2, (cutX - (cx - w/2)), h);
-  slCtx.strokeRect(cx - w/2 - sep, cy - h/2, (cutX - (cx - w/2)), h);
-  slCtx.fillRect(cutX + sep, cy - h/2, (cx + w/2) - cutX, h);
-  slCtx.strokeRect(cutX + sep, cy - h/2, (cx + w/2) - cutX, h);
-  slCtx.fillStyle = "rgba(248,113,113,0.45)";
-  slCtx.strokeStyle = "#fb7185";
-  slCtx.fillRect(cutX - 6, cy - h*0.62, 12, h*1.24);
-  slCtx.strokeRect(cutX - 6, cy - h*0.62, 12, h*1.24);
+ for(let g=-1.5; g<=1.5; g+=0.5){
+  const a = projSlice([g,floorY,-gSize], W, H, scale), b = projSlice([g,floorY,gSize], W, H, scale);
+  slCtx.beginPath(); slCtx.moveTo(a.x, a.y); slCtx.lineTo(b.x, b.y); slCtx.stroke();
+  const c = projSlice([-gSize,floorY,g], W, H, scale), d = projSlice([gSize,floorY,g], W, H, scale);
+  slCtx.beginPath(); slCtx.moveTo(c.x, c.y); slCtx.lineTo(d.x, d.y); slCtx.stroke();
  }
 
- // 2D cross-section preview
- const info = SLICE_FACTS[shape];
- const crossName = cutDir==="horizontal" ? info.h : info.v;
- crossResultEl.textContent = `Result: ${crossName}`;
- sliceFactEl.innerHTML = `<strong>💡 Geometry Fact:</strong> ${info.fact}`;
+ const rawFaces = buildSliceSolidFaces(shape);
+ const cutCoord = (pos - 0.5) * 1.55;
+ const planePt = cutDir === "horizontal" ? [0, cutCoord, 0] : [cutCoord, 0, 0];
+ const normA = cutDir === "horizontal" ? [0, 1, 0] : [1, 0, 0];
+ const normB = cutDir === "horizontal" ? [0, -1, 0] : [-1, 0, 0];
+ const offsetA = cutDir === "horizontal" ? [0, sep, 0] : [sep, 0, 0];
+ const offsetB = cutDir === "horizontal" ? [0, -sep, 0] : [-sep, 0, 0];
 
- crCtx.clearRect(0,0,crossCanvas.width,crossCanvas.height);
- crCtx.fillStyle = "rgba(248,113,113,0.28)";
- crCtx.strokeStyle = "#dc2626";
- crCtx.lineWidth = 3;
- const ccx = crossCanvas.width/2, ccy = crossCanvas.height/2;
- const tFactor = 1 - Math.abs(pos - 0.5)*0.65;
-
- if(crossName==="Circle"){
-  crCtx.beginPath(); crCtx.arc(ccx,ccy,48*tFactor,0,Math.PI*2); crCtx.fill(); crCtx.stroke();
- } else if(crossName==="Square"){
-  const s = 82*tFactor;
-  crCtx.fillRect(ccx-s/2,ccy-s/2,s,s); crCtx.strokeRect(ccx-s/2,ccy-s/2,s,s);
- } else if(crossName==="Triangle"){
-  crCtx.beginPath(); crCtx.moveTo(ccx,ccy-52); crCtx.lineTo(ccx+58*tFactor,ccy+46); crCtx.lineTo(ccx-58*tFactor,ccy+46); crCtx.closePath(); crCtx.fill(); crCtx.stroke();
- } else {
-  crCtx.fillRect(ccx-66,ccy-36*tFactor,132,72*tFactor); crCtx.strokeRect(ccx-66,ccy-36*tFactor,132,72*tFactor);
- }
-}
-
-[sliceShapeSel,separateHalvesInput].forEach(el=>el.addEventListener("change",drawSliceLab));
-slicePosInput.addEventListener("input",()=>{stopSliceAnim(); drawSliceLab();});
-
-// Resize listener + initial render for all HiDPI canvases
-const ro = new ResizeObserver(()=>{drawSolid(); drawNet3D(); drawShadowLab(); drawSliceLab();});
-[stage, netStage, shadowWrap, sliceWrap].forEach(el=>ro.observe(el));
-window.addEventListener("resize", ()=>{drawSolid(); drawNet3D(); drawShadowLab(); drawSliceLab();});
-drawSolid(); drawNet3D(); drawShadowLab(); drawSliceLab();
-
-// Euler's rule calculator
-function checkEuler(){
- const f=Number(document.getElementById("f").value);
- const v=Number(document.getElementById("v").value);
- const e=Number(document.getElementById("e").value);
- const result=f+v-e;
- document.getElementById("eulerResult").textContent=
- `Faces + Vertices − Edges = ${f} + ${v} − ${e} = ${result}. `+
- (result===2?"Correct! Euler's rule is satisfied.":"This does not equal 2. Check your counts.");
-}
-
-// Quiz
-const quiz=[
- {q:"How many faces does a cube have?",a:["4","6","8"],correct:1},
- {q:"How many edges does a cube have?",a:["8","10","12"],correct:2},
- {q:"Which solid has two circular flat faces?",a:["Cone","Cylinder","Sphere"],correct:1},
- {q:"What does Euler's rule say?",a:["F + V − E = 2","F + E = V","F − V = E"],correct:0}
-];
-const qArea=document.getElementById("questions");
-quiz.forEach((q,i)=>{
- const div=document.createElement("div");div.className="question";
- const heading=document.createElement("h3");heading.textContent=`${i+1}. ${q.q}`;
- div.appendChild(heading);
- q.a.forEach((answer,j)=>{
-  const label=document.createElement("label");label.className="option";
-  const input=document.createElement("input");
-  input.type="radio";input.name="q"+i;input.value=j;
-  label.append(input,document.createTextNode(" "+answer));
-  div.appendChild(label);
- });
- qArea.appendChild(div);
-});
-function checkQuiz(){
- let score=0,unanswered=0;
- quiz.forEach((q,i)=>{
-  const selected=document.querySelector(`input[name="q${i}"]:checked`);
-  if(!selected)unanswered++;
-  else if(Number(selected.value)===q.correct)score++;
- });
- const output=document.getElementById("quizResult");
- if(unanswered){
-  output.textContent=`Please answer all questions. ${unanswered} still unanswered.`;
- }else{
-  output.textContent=`Your score: ${score} out of ${quiz.length}. `+
-   (score===4?"Excellent work!":score>=2?"Good effort! Keep practising.":"Keep learning and try again!");
- }
-}
-
-// Oblique and isometric sketch studio
-(function initSketchStudio(){
- const shapeSelect=document.getElementById('sketchShape');
- const colourSelect=document.getElementById('sketchColour');
- if(!shapeSelect||!colourSelect)return;
-
- function shade(hex,amount){
-  const n=parseInt(hex.slice(1),16);
-  const r=Math.max(0,Math.min(255,(n>>16)+amount));
-  const g=Math.max(0,Math.min(255,((n>>8)&255)+amount));
-  const b=Math.max(0,Math.min(255,(n&255)+amount));
-  return '#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
- }
- function poly(ctx,pts,fill,stroke='#173d69'){
-  ctx.beginPath();
-  pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
-  ctx.closePath();ctx.fillStyle=fill;ctx.fill();
-  ctx.strokeStyle=stroke;ctx.lineWidth=2.5;ctx.stroke();
- }
- function oval(ctx,x,y,rx,ry,fill,stroke='#173d69'){
-  ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);
-  ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;
-  ctx.lineWidth=2.5;ctx.stroke();
- }
- function draw(canvasId,mode,shape,colour){
-  const canvas=document.getElementById(canvasId),ctx=canvas.getContext('2d');
-  ctx.clearRect(0,0,canvas.width,canvas.height);ctx.lineJoin='round';
-  const cx=210,cy=145,front=colour,mid=shade(colour,-35),dark=shade(colour,-70),pale=shade(colour,35);
-  const line='#173d69';
-
-  if(shape==='cube'||shape==='cuboid'){
-   const w=shape==='cube'?112:150,ht=shape==='cube'?112:105,dep=shape==='cube'?52:48;
-   if(mode==='oblique'){
-    const x=cx-w/2,y=cy-ht/2,dx=dep,dy=-dep*.55;
-    poly(ctx,[[x,y],[x+w,y],[x+w,y+ht],[x,y+ht]],front,line);
-    poly(ctx,[[x+w,y],[x+w+dx,y+dy],[x+w+dx,y+ht+dy],[x+w,y+ht]],mid,line);
-    poly(ctx,[[x,y],[x+dx,y+dy],[x+w+dx,y+dy],[x+w,y]],pale,line);
-   }else{
-    const top=[[cx,cy-ht/2-25],[cx+w/2,cy-ht/2+dep/2-25],[cx,cy-ht/2+dep-25],[cx-w/2,cy-ht/2+dep/2-25]];
-    const left=[[cx-w/2,cy-ht/2+dep/2-25],[cx,cy-ht/2+dep-25],[cx,cy+ht/2+dep-25],[cx-w/2,cy+ht/2+dep/2-25]];
-    const right=[[cx+w/2,cy-ht/2+dep/2-25],[cx,cy-ht/2+dep-25],[cx,cy+ht/2+dep-25],[cx+w/2,cy+ht/2+dep/2-25]];
-    poly(ctx,left,mid,line);poly(ctx,right,dark,line);poly(ctx,top,pale,line);
-   }
-  }else if(shape==='cylinder'){
-   const rx=68,ry=23,top=cy-75,bottom=cy+75;
-   if(mode==='oblique'){
-    ctx.fillStyle=mid;ctx.fillRect(cx-rx,top,rx*2,bottom-top);
-    ctx.strokeStyle=line;ctx.lineWidth=2.5;ctx.strokeRect(cx-rx,top,rx*2,bottom-top);
-    oval(ctx,cx,top,rx,ry,pale,line);
-    ctx.beginPath();ctx.ellipse(cx,bottom,rx,ry,0,0,Math.PI);
-    ctx.strokeStyle=line;ctx.lineWidth=2.5;ctx.stroke();
-   }else{
-    poly(ctx,[[cx-rx,cy-48],[cx,cy-18],[cx,cy+100],[cx-rx,cy+70]],mid,line);
-    poly(ctx,[[cx+rx,cy-48],[cx,cy-18],[cx,cy+100],[cx+rx,cy+70]],dark,line);
-    oval(ctx,cx,cy-48,rx,ry,pale,line);
-    ctx.beginPath();ctx.ellipse(cx,cy+70,rx,ry,0,0,Math.PI);
-    ctx.strokeStyle=line;ctx.lineWidth=2.5;ctx.stroke();
-   }
-  }else if(shape==='cone'){
-   if(mode==='oblique'){
-    poly(ctx,[[cx,cy-105],[cx-78,cy+65],[cx+78,cy+65]],mid,line);
-    oval(ctx,cx,cy+65,78,23,front,line);
-    ctx.beginPath();ctx.moveTo(cx,cy-105);ctx.lineTo(cx-78,cy+65);
-    ctx.moveTo(cx,cy-105);ctx.lineTo(cx+78,cy+65);
-    ctx.strokeStyle=line;ctx.lineWidth=2.5;ctx.stroke();
-   }else{
-    poly(ctx,[[cx,cy-105],[cx-72,cy+55],[cx,cy+82]],mid,line);
-    poly(ctx,[[cx,cy-105],[cx,cy+82],[cx+72,cy+55]],dark,line);
-    oval(ctx,cx,cy+55,72,23,front,line);
-   }
-  }else if(shape==='sphere'){
-   const grad=ctx.createRadialGradient(cx-25,cy-35,5,cx,cy,90);
-   grad.addColorStop(0,'#ffffff');grad.addColorStop(.32,pale);grad.addColorStop(1,dark);
-   ctx.beginPath();ctx.arc(cx,cy,82,0,Math.PI*2);
-   ctx.fillStyle=grad;ctx.fill();ctx.strokeStyle=line;ctx.lineWidth=2.5;ctx.stroke();
-   ctx.beginPath();ctx.ellipse(cx,cy,82,28,0,0,Math.PI*2);
-   ctx.strokeStyle='#ffffff';ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([]);
-  }else if(shape==='squarePyramid'){
-   const apex=[cx,cy-105],left=[cx-88,cy+58],right=[cx+88,cy+58],back=[cx,cy+12];
-   poly(ctx,[apex,left,back],front,line);
-   poly(ctx,[apex,back,right],mid,line);
-   poly(ctx,[left,back,right],dark,line);
-   ctx.beginPath();ctx.moveTo(apex[0],apex[1]);ctx.lineTo(right[0],right[1]);
-   ctx.strokeStyle=line;ctx.stroke();
-  }else if(shape==='triangularPrism'){
-   const f=[[cx-78,cy+58],[cx,cy-82],[cx+78,cy+58]],b=f.map(([x,y])=>[x+55,y-35]);
-   poly(ctx,[f[0],f[1],b[1],b[0]],front,line);
-   poly(ctx,[f[1],f[2],b[2],b[1]],mid,line);
-   poly(ctx,[f[0],f[2],b[2],b[0]],dark,line);
-   poly(ctx,b,pale,line);poly(ctx,f,front,line);
+ const renderPolys = [];
+ rawFaces.forEach(f => {
+  const clippedA = clipPolyHalfSpace(f.pts, planePt, normA);
+  if(clippedA.length >= 3){
+   const shifted = clippedA.map(p => vAdd(p, offsetA));
+   const camPts = shifted.map(rotSliceCam);
+   renderPolys.push({pts:shifted.map(p => projSlice(p, W, H, scale)), z:camPts.reduce((a,p) => a+p[2], 0)/camPts.length, fill:shadeColor("#60a5fa", f.shade), stroke:"#1d4ed8", alpha:0.92});
   }
-  const label=shape==='squarePyramid'?'Square Pyramid':shape==='triangularPrism'?'Triangular Prism':shape.charAt(0).toUpperCase()+shape.slice(1);
-  ctx.fillStyle='#174b91';ctx.font='bold 15px Arial';ctx.textAlign='center';ctx.fillText(label,cx,282);
+  const clippedB = clipPolyHalfSpace(f.pts, planePt, normB);
+  if(clippedB.length >= 3){
+   const shifted = clippedB.map(p => vAdd(p, offsetB));
+   const camPts = shifted.map(rotSliceCam);
+   renderPolys.push({pts:shifted.map(p => projSlice(p, W, H, scale)), z:camPts.reduce((a,p) => a+p[2], 0)/camPts.length, fill:shadeColor("#38bdf8", f.shade*0.92), stroke:"#0369a1", alpha:0.92});
+  }
+ });
+
+ buildSliceCapFaces(shape, cutDir, pos, cutCoord, sep).forEach(cap => {
+  const camPts = cap.pts.map(rotSliceCam);
+  renderPolys.push({pts:cap.pts.map(p => projSlice(p, W, H, scale)), z:camPts.reduce((a,p) => a+p[2], 0)/camPts.length, fill:"rgba(251,113,133,0.78)", stroke:"#be123c", alpha:0.96});
+ });
+
+ const pSize = 1.25;
+ const planeQuad = cutDir === "horizontal"
+  ? [[-pSize,cutCoord,-pSize],[pSize,cutCoord,-pSize],[pSize,cutCoord,pSize],[-pSize,cutCoord,pSize]]
+  : [[cutCoord,-pSize,-pSize],[cutCoord,pSize,-pSize],[cutCoord,pSize,pSize],[cutCoord,-pSize,pSize]];
+ const planeCam = planeQuad.map(rotSliceCam);
+ renderPolys.push({pts:planeQuad.map(p => projSlice(p, W, H, scale)), z:planeCam.reduce((a,p) => a+p[2], 0)/planeCam.length, fill:"rgba(251,113,133,0.25)", stroke:"#fb7185", alpha:0.82, isPlane:true});
+
+ renderPolys.sort((a, b) => b.z - a.z);
+ slCtx.lineJoin = "round";
+ renderPolys.forEach(p => {
+  slCtx.save();
+  slCtx.globalAlpha = p.alpha;
+  slCtx.beginPath();
+  p.pts.forEach((pt, i) => i ? slCtx.lineTo(pt.x, pt.y) : slCtx.moveTo(pt.x, pt.y));
+  slCtx.closePath();
+  slCtx.fillStyle = p.fill; slCtx.fill();
+  slCtx.strokeStyle = p.stroke; slCtx.lineWidth = p.isPlane ? 2.4 : 1.5; slCtx.stroke();
+  slCtx.restore();
+ });
+
+ slCtx.fillStyle = "#f8fafc";
+ slCtx.font = "bold 12px Arial";
+ slCtx.fillText(`Drag to orbit 3D · ${cutDir === "horizontal" ? "Horizontal" : "Vertical"} slice at ${Math.round(pos*100)}%`, 12, H - 12);
+
+ const info = SLICE_FACTS[shape] || SLICE_FACTS.cylinder;
+ const crossName = cutDir === "horizontal" ? info.h : info.v;
+ if(crossResultEl) crossResultEl.textContent = `Result: ${crossName}`;
+ if(sliceFactEl) sliceFactEl.innerHTML = `<strong>💡 Geometry Fact:</strong> ${info.fact}`;
+
+ if(crossCanvas && crCtx){
+  const spec = getCrossSectionPoints(shape, cutDir, pos);
+  crCtx.clearRect(0, 0, crossCanvas.width, crossCanvas.height);
+  crCtx.fillStyle = "rgba(248,113,133,0.28)";
+  crCtx.strokeStyle = "#dc2626";
+  crCtx.lineWidth = 3;
+  const ccx = crossCanvas.width/2, ccy = crossCanvas.height/2;
+  if(spec.kind === "circle"){
+   crCtx.beginPath(); crCtx.arc(ccx, ccy, 56*spec.r, 0, Math.PI*2); crCtx.fill(); crCtx.stroke();
+  } else if(spec.kind === "triangle"){
+   const hw = 64*spec.w, hh = 56*spec.h;
+   crCtx.beginPath(); crCtx.moveTo(ccx, ccy - hh); crCtx.lineTo(ccx + hw, ccy + hh*0.85); crCtx.lineTo(ccx - hw, ccy + hh*0.85); crCtx.closePath(); crCtx.fill(); crCtx.stroke();
+  } else {
+   const rw = 88*spec.w, rh = 88*spec.h;
+   crCtx.fillRect(ccx - rw/2, ccy - rh/2, rw, rh); crCtx.strokeRect(ccx - rw/2, ccy - rh/2, rw, rh);
+  }
+ }
+}
+
+if(sliceWrap){
+ sliceWrap.addEventListener("pointerdown", e => {slDrag = true; slPx = e.clientX; slPy = e.clientY; sliceWrap.setPointerCapture(e.pointerId);});
+ sliceWrap.addEventListener("pointerup", () => {slDrag = false;});
+ sliceWrap.addEventListener("pointercancel", () => {slDrag = false;});
+ sliceWrap.addEventListener("pointermove", e => {
+  if(!slDrag) return;
+  slRy += (e.clientX - slPx)*0.01;
+  slRx += (e.clientY - slPy)*0.01;
+  slPx = e.clientX; slPy = e.clientY;
+  drawSliceLab();
+ });
+}
+[sliceShapeSel, separateHalvesInput].forEach(el => {if(el) el.addEventListener("change", drawSliceLab);});
+if(slicePosInput) slicePosInput.addEventListener("input", () => {stopSliceAnim(); drawSliceLab();});
+
+// ResizeObserver + window resize for all HiDPI canvases
+const redrawAll = () => {drawSolid(); drawNet3D(); drawShadowLab(); drawSliceLab();};
+if(typeof ResizeObserver !== "undefined"){
+ const ro = new ResizeObserver(redrawAll);
+ [stage, netStage, shadowWrap, sliceWrap].forEach(el => {if(el) ro.observe(el);});
+}
+window.addEventListener("resize", redrawAll);
+redrawAll();
+
+// ======================================================
+// SECTION 08: Euler's rule calculator
+// ======================================================
+function checkEuler(){
+ const fEl = document.getElementById("f"), vEl = document.getElementById("v"), eEl = document.getElementById("e"), out = document.getElementById("eulerResult");
+ if(!fEl || !vEl || !eEl || !out) return;
+ const f = Number(fEl.value), v = Number(vEl.value), e = Number(eEl.value);
+ const result = f + v - e;
+ out.textContent = `Faces + Vertices − Edges = ${f} + ${v} − ${e} = ${result}. ` + (result === 2 ? "Correct! Euler's rule is satisfied." : "This does not equal 2. Check your counts.");
+}
+window.checkEuler = checkEuler;
+
+// ======================================================
+// SECTION 09: Quiz
+// ======================================================
+const quiz = [
+ {q:"How many faces does a cube have?", a:["4","6","8"], correct:1},
+ {q:"How many edges does a cube have?", a:["8","10","12"], correct:2},
+ {q:"Which solid has two circular flat faces?", a:["Cone","Cylinder","Sphere"], correct:1},
+ {q:"What does Euler's rule say?", a:["F + V − E = 2","F + E = V","F − V = E"], correct:0}
+];
+const qArea = document.getElementById("questions");
+if(qArea){
+ quiz.forEach((q, i) => {
+  const div = document.createElement("div"); div.className = "question";
+  const heading = document.createElement("h3"); heading.textContent = `${i+1}. ${q.q}`;
+  div.appendChild(heading);
+  q.a.forEach((answer, j) => {
+   const label = document.createElement("label"); label.className = "option";
+   const input = document.createElement("input");
+   input.type = "radio"; input.name = "q"+i; input.value = j;
+   label.append(input, document.createTextNode(" " + answer));
+   div.appendChild(label);
+  });
+  qArea.appendChild(div);
+ });
+}
+function checkQuiz(){
+ const output = document.getElementById("quizResult");
+ if(!output) return;
+ let score = 0, unanswered = 0;
+ quiz.forEach((q, i) => {
+  const selected = document.querySelector(`input[name="q${i}"]:checked`);
+  if(!selected) unanswered++;
+  else if(Number(selected.value) === q.correct) score++;
+ });
+ if(unanswered){
+  output.textContent = `Please answer all questions. ${unanswered} still unanswered.`;
+ } else {
+  output.textContent = `Your score: ${score} out of ${quiz.length}. ` + (score === 4 ? "Excellent work!" : score >= 2 ? "Good effort! Keep practising." : "Keep learning and try again!");
+ }
+}
+window.checkQuiz = checkQuiz;
+
+// ======================================================
+// SECTION 04: Oblique and isometric sketch studio
+// ======================================================
+(function initSketchStudio(){
+ const shapeSelect = document.getElementById("sketchShape");
+ const colourSelect = document.getElementById("sketchColour");
+ if(!shapeSelect || !colourSelect) return;
+
+ function shade(hex, amount){
+  const n = parseInt(hex.slice(1), 16);
+  const r = Math.max(0, Math.min(255, (n >> 16) + amount));
+  const g = Math.max(0, Math.min(255, ((n >> 8) & 255) + amount));
+  const b = Math.max(0, Math.min(255, (n & 255) + amount));
+  return "#" + [r, g, b].map(v => v.toString(16).padStart(2, "0")).join("");
+ }
+ function poly(ctx, pts, fill, stroke="#173d69"){
+  ctx.beginPath();
+  pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+  ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+  ctx.strokeStyle = stroke; ctx.lineWidth = 2.5; ctx.stroke();
+ }
+ function oval(ctx, x, y, rx, ry, fill, stroke="#173d69"){
+  ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI*2);
+  ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = stroke; ctx.lineWidth = 2.5; ctx.stroke();
+ }
+ function draw(canvasId, mode, shape, colour){
+  const canvas = document.getElementById(canvasId);
+  if(!canvas) return;
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.lineJoin = "round";
+  const cx = 210, cy = 145, front = colour, mid = shade(colour, -35), dark = shade(colour, -70), pale = shade(colour, 35);
+  const line = "#173d69";
+
+  if(shape === "cube" || shape === "cuboid"){
+   const w = shape === "cube" ? 112 : 150, ht = shape === "cube" ? 112 : 105, dep = shape === "cube" ? 52 : 48;
+   if(mode === "oblique"){
+    const x = cx - w/2, y = cy - ht/2, dx = dep, dy = -dep*0.55;
+    poly(ctx, [[x,y],[x+w,y],[x+w,y+ht],[x,y+ht]], front, line);
+    poly(ctx, [[x+w,y],[x+w+dx,y+dy],[x+w+dx,y+ht+dy],[x+w,y+ht]], mid, line);
+    poly(ctx, [[x,y],[x+dx,y+dy],[x+w+dx,y+dy],[x+w,y]], pale, line);
+   } else {
+    const top = [[cx,cy-ht/2-25],[cx+w/2,cy-ht/2+dep/2-25],[cx,cy-ht/2+dep-25],[cx-w/2,cy-ht/2+dep/2-25]];
+    const left = [[cx-w/2,cy-ht/2+dep/2-25],[cx,cy-ht/2+dep-25],[cx,cy+ht/2+dep-25],[cx-w/2,cy+ht/2+dep/2-25]];
+    const right = [[cx+w/2,cy-ht/2+dep/2-25],[cx,cy-ht/2+dep-25],[cx,cy+ht/2+dep-25],[cx+w/2,cy+ht/2+dep/2-25]];
+    poly(ctx, left, mid, line); poly(ctx, right, dark, line); poly(ctx, top, pale, line);
+   }
+  } else if(shape === "cylinder"){
+   const rx = 68, ry = 23, top = cy - 75, bottom = cy + 75;
+   if(mode === "oblique"){
+    ctx.fillStyle = mid; ctx.fillRect(cx-rx, top, rx*2, bottom-top);
+    ctx.strokeStyle = line; ctx.lineWidth = 2.5; ctx.strokeRect(cx-rx, top, rx*2, bottom-top);
+    oval(ctx, cx, top, rx, ry, pale, line);
+    ctx.beginPath(); ctx.ellipse(cx, bottom, rx, ry, 0, 0, Math.PI); ctx.strokeStyle = line; ctx.lineWidth = 2.5; ctx.stroke();
+   } else {
+    poly(ctx, [[cx-rx,cy-48],[cx,cy-18],[cx,cy+100],[cx-rx,cy+70]], mid, line);
+    poly(ctx, [[cx+rx,cy-48],[cx,cy-18],[cx,cy+100],[cx+rx,cy+70]], dark, line);
+    oval(ctx, cx, cy-48, rx, ry, pale, line);
+    ctx.beginPath(); ctx.ellipse(cx, cy+70, rx, ry, 0, 0, Math.PI); ctx.strokeStyle = line; ctx.lineWidth = 2.5; ctx.stroke();
+   }
+  } else if(shape === "cone"){
+   if(mode === "oblique"){
+    poly(ctx, [[cx,cy-105],[cx-78,cy+65],[cx+78,cy+65]], mid, line);
+    oval(ctx, cx, cy+65, 78, 23, front, line);
+    ctx.beginPath(); ctx.moveTo(cx,cy-105); ctx.lineTo(cx-78,cy+65); ctx.moveTo(cx,cy-105); ctx.lineTo(cx+78,cy+65); ctx.strokeStyle = line; ctx.lineWidth = 2.5; ctx.stroke();
+   } else {
+    poly(ctx, [[cx,cy-105],[cx-72,cy+55],[cx,cy+82]], mid, line);
+    poly(ctx, [[cx,cy-105],[cx,cy+82],[cx+72,cy+55]], dark, line);
+    oval(ctx, cx, cy+55, 72, 23, front, line);
+   }
+  } else if(shape === "sphere"){
+   const grad = ctx.createRadialGradient(cx-25, cy-35, 5, cx, cy, 90);
+   grad.addColorStop(0, "#ffffff"); grad.addColorStop(0.32, pale); grad.addColorStop(1, dark);
+   ctx.beginPath(); ctx.arc(cx, cy, 82, 0, Math.PI*2); ctx.fillStyle = grad; ctx.fill(); ctx.strokeStyle = line; ctx.lineWidth = 2.5; ctx.stroke();
+   ctx.beginPath(); ctx.ellipse(cx, cy, 82, 28, 0, 0, Math.PI*2); ctx.strokeStyle = "#ffffff"; ctx.setLineDash([5,4]); ctx.stroke(); ctx.setLineDash([]);
+  } else if(shape === "squarePyramid"){
+   const apex = [cx,cy-105], left = [cx-88,cy+58], right = [cx+88,cy+58], back = [cx,cy+12];
+   poly(ctx, [apex,left,back], front, line); poly(ctx, [apex,back,right], mid, line); poly(ctx, [left,back,right], dark, line);
+   ctx.beginPath(); ctx.moveTo(apex[0],apex[1]); ctx.lineTo(right[0],right[1]); ctx.strokeStyle = line; ctx.stroke();
+  } else if(shape === "triangularPrism"){
+   const f = [[cx-78,cy+58],[cx,cy-82],[cx+78,cy+58]], b = f.map(([x,y]) => [x+55,y-35]);
+   poly(ctx, [f[0],f[1],b[1],b[0]], front, line); poly(ctx, [f[1],f[2],b[2],b[1]], mid, line); poly(ctx, [f[0],f[2],b[2],b[0]], dark, line);
+   poly(ctx, b, pale, line); poly(ctx, f, front, line);
+  }
+  const label = shape === "squarePyramid" ? "Square Pyramid" : shape === "triangularPrism" ? "Triangular Prism" : shape.charAt(0).toUpperCase() + shape.slice(1);
+  ctx.fillStyle = "#174b91"; ctx.font = "bold 15px Arial"; ctx.textAlign = "center"; ctx.fillText(label, cx, 282);
  }
  function update(){
-  const shape=shapeSelect.value,colour=colourSelect.value;
-  draw('obliqueCanvas','oblique',shape,colour);
-  draw('isometricCanvas','isometric',shape,colour);
+  const shape = shapeSelect.value, colour = colourSelect.value;
+  draw("obliqueCanvas", "oblique", shape, colour);
+  draw("isometricCanvas", "isometric", shape, colour);
  }
- shapeSelect.addEventListener('change',update);
- colourSelect.addEventListener('input',update);
+ shapeSelect.addEventListener("change", update);
+ colourSelect.addEventListener("input", update);
  update();
 })();
 </script>
